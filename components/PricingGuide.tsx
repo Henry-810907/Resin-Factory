@@ -1,11 +1,13 @@
 "use client";
 
+import Link from "next/link";
 import { AlertTriangle, DollarSign, Package } from "lucide-react";
 import type { Dictionary } from "@/i18n/get-dictionary";
+import type { Locale } from "@/i18n/settings";
 
-type Props = { dict: Dictionary["pricingGuide"] };
+type Props = { dict: Dictionary["pricingGuide"]; lang: Locale };
 
-export default function PricingGuide({ dict }: Props) {
+export default function PricingGuide({ dict, lang }: Props) {
   return (
     <section className="bg-white py-6 md:py-12">
       <div className="max-w-6xl mx-auto px-5 sm:px-6">
@@ -96,12 +98,12 @@ export default function PricingGuide({ dict }: Props) {
 
         {/* CTA Button */}
         <div className="text-center">
-          <a
-            href="/en/contact"
+          <Link
+            href={`/${lang}/contact`}
             className="inline-block bg-brand-orange hover:bg-brand-orangeDark transition text-white font-semibold text-xs sm:text-sm px-3 sm:px-5 py-2 sm:py-2.5 rounded-full shadow-sm whitespace-nowrap"
           >
             {dict.ctaButton}
-          </a>
+          </Link>
         </div>
       </div>
     </section>

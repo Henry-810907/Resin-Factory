@@ -1,18 +1,9 @@
 import type { MetadataRoute } from "next";
 import { locales, localeMeta } from "@/i18n/settings";
 import { BLOG_SLUGS } from "@/lib/blog-posts";
+import { PRODUCT_PAGE_SLUGS } from "@/lib/product-pages";
 
-/**
- * 多语言 sitemap.xml
- *  - 主路由 × 7 语言
- *  - blog 详情页 × 7 语言
- *  - legal pages × 7 语言
- *  - 每条 URL 带 alternates.languages(hreflang)
- *
- * lastModified 用一个稳定的发布日期(每次部署不变),Google 才会信任新鲜度信号。
- * 想标记真的更新,改下面 LAST_MODIFIED 常量。
- */
-const LAST_MODIFIED = new Date();
+const LAST_MODIFIED = new Date("2026-12-22T00:00:00.000Z");
 
 const ROUTES: { path: string; changeFrequency: "weekly" | "monthly" | "yearly"; priority: number }[] = [
   { path: "", changeFrequency: "weekly", priority: 1.0 },
@@ -50,6 +41,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
         changeFrequency: r.changeFrequency,
         priority: r.priority,
         alternates: buildAlternates(r.path),
+      });
+    }
+  }
+
+  // 9 大独立产品落地页 × 7 语言
+  for (const lang of locales) {
+    for (const slug of PRODUCT_PAGE_SLUGS) {
+      const path = `/products/${slug}`;
+      entries.push({
+        url: `${SITE}/${lang}${path}`,
+        lastModified: LAST_MODIFIED,
+        changeFrequency: "monthly",
+        priority: 0.85,
+        alternates: buildAlternates(path),
       });
     }
   }

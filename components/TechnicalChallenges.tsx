@@ -1,5 +1,6 @@
-import Image from "next/image";
+import Link from "next/link";
 import { Eye, GitCompare, Search, AlertTriangle } from "lucide-react";
+import type { Locale } from "@/i18n/settings";
 
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   Eye,
@@ -25,9 +26,10 @@ type Props = {
   title: string;
   intro?: string;
   challenges: Challenge[];
+  lang: Locale;
 };
 
-export default function TechnicalChallenges({ kicker, title, intro, challenges }: Props) {
+export default function TechnicalChallenges({ kicker, title, intro, challenges, lang }: Props) {
   return (
     <section className="bg-brand-bgAlt py-10 md:py-16 border-y border-slate-200">
       <div className="max-w-7xl mx-auto px-5 sm:px-6">
@@ -73,13 +75,13 @@ export default function TechnicalChallenges({ kicker, title, intro, challenges }
                 </div>
                 {c.solutionLink && (
                   <div className="px-5 sm:px-6 py-4 border-t border-slate-100">
-                    <a
-                      href={c.solutionLink.href}
+                    <Link
+                      href={c.solutionLink.href.startsWith(`/${lang}/`) ? c.solutionLink.href : `/${lang}${c.solutionLink.href}`}
                       className="text-brand-orange font-semibold text-sm hover:text-brand-orangeDark transition flex items-center gap-2"
                     >
                       <span>→</span>
                       <span>{c.solutionLink.text}</span>
-                    </a>
+                    </Link>
                   </div>
                 )}
               </div>

@@ -7,6 +7,7 @@ import { BreadcrumbJsonLd, FaqJsonLd } from "@/lib/jsonld";
 import ProductsGrid from "@/components/ProductsGrid";
 import ProductGuideFaq from "@/components/ProductGuideFaq";
 import BlogShowcase from "@/components/BlogShowcase";
+import { PRODUCT_PAGE_SLUGS, PRODUCT_UI_LABELS } from "@/lib/product-pages";
 export const revalidate = 1800;
 
 const SITE_URL = "https://resin-factory.com";
@@ -60,6 +61,26 @@ export default async function ProductsPage({ params }: Props) {
         ]}
       />
       <FaqJsonLd items={pg.faq.items.map((i) => ({ q: i.q, a: i.a }))} />
+
+      {/* Direct links to all 9 Dedicated Custom Resin Product Pages */}
+      <section className="bg-slate-50 border-b border-slate-200 py-5">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6">
+          <p className="text-xs uppercase tracking-[0.18em] text-brand-orange font-bold mb-3">
+            {PRODUCT_UI_LABELS[lang].viewAllProducts}
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {dict.productCategories.categories.map((cat, i) => (
+              <Link
+                key={PRODUCT_PAGE_SLUGS[i]}
+                href={`/${lang}/products/${PRODUCT_PAGE_SLUGS[i]}`}
+                className="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs sm:text-sm font-medium text-brand-dark hover:border-brand-orange hover:text-brand-orange transition"
+              >
+                {cat.title}
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* Products Grid with Hero and Filter */}
       <ProductsGrid

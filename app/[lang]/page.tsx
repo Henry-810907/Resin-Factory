@@ -14,6 +14,7 @@ const TechnicalChallenges = dynamic(() => import("@/components/TechnicalChalleng
 const QualityCommitment = dynamic(() => import("@/components/QualityCommitment"));
 const ManufacturingProcess = dynamic(() => import("@/components/ManufacturingProcess"));
 const OrderProcess = dynamic(() => import("@/components/OrderProcess"));
+const PricingGuide = dynamic(() => import("@/components/PricingGuide"));
 const WhyChooseUs = dynamic(() => import("@/components/WhyChooseUs"));
 const CustomerCases = dynamic(() => import("@/components/CustomerCases"));
 const FAQ = dynamic(() => import("@/components/FAQ"));
@@ -30,17 +31,18 @@ export default async function HomePage({ params }: Props) {
       <h1 className="sr-only">{dict.hero.h1}</h1>
       <Hero dict={dict.hero} lang={lang} />
       <FactoryIntro dict={dict.factoryIntro} />
-      <ProductCategories dict={dict.productCategories} />
+      <ProductCategories dict={dict.productCategories} lang={lang} />
       <ProductGuideHint
         title={dict.productGuideHint.title}
         subtitle={dict.productGuideHint.subtitle}
         buttonText={dict.productGuideHint.buttonText}
         href={`/${lang}/products`}
       />
-      <TechnicalChallenges {...dict.technicalChallenges} />
+      <TechnicalChallenges {...dict.technicalChallenges} lang={lang} />
       <QualityCommitment {...dict.qualityCommitment} />
       <ManufacturingProcess dict={dict.manufacturingProcess} />
       <OrderProcess dict={dict.orderProcess} />
+      <PricingGuide dict={dict.pricingGuide} lang={lang} />
       <WhyChooseUs dict={dict.whyChooseUs} />
       <CustomerCases dict={dict.customerCases} />
       <FAQ dict={dict.homepageFaq} />

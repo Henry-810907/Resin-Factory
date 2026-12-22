@@ -590,6 +590,12 @@
         "date": "26. August 2026",
         "read": "8 Min.",
         "tag": "Fallstudie"
+      },
+      {
+        "title": "Individuelle Kunstharzfiguren mit 3D-Sculpting & Formenbau: B2B-Leitfaden",
+        "date": "22. Dez. 2026",
+        "read": "6 Min.",
+        "tag": "Fertigungsleitfaden"
       }
     ],
     "contactCtaTitle": "Haben Sie ein Projekt zu besprechen?",
@@ -925,7 +931,7 @@
       },
       {
         "title": "Kostenloses Angebot erhalten",
-        "desc": "Wir antworten mit Preisen innerhalb von 1 Stunde"
+        "desc": "Wir antworten innerhalb von 12 Stunden mit einem transparenten Angebot"
       },
       {
         "title": "Mustergebühr zahlen",

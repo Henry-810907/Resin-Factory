@@ -568,6 +568,39 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "custom-resin-figurines-sculpting-and-moulding-guide",
+    image: "/pictures/01-3D-sculpt.jpg",
+    dictKey: 12,
+    date: "2026-12-22",
+    intro:
+      "A complete B2B engineering guide to custom resin figurines with sculpting and moulding: 3D ZBrush sculpting, master patterns, 70-cast silicone mold lifespans, vacuum casting, and hand-painting QC.",
+    paragraphs: [
+      "When brands, museums, or IP owners search for custom resin figurines with sculpting and moulding, the biggest risk isn't finding a factory — it's losing fine character expression between the digital 3D sculpt and the 500th production cast. Here is how an experienced custom resin figurines manufacturer controls every link in the chain from raw sketch to bulk shipment.",
+      "Step 1 — 3D Sculpting Built for Moulding (Not Just Rendering): A 3D model that looks great on screen can fail immediately in silicone moulding if undercuts, thin hair tips (<1.5mm), or paint-separation grooves are ignored. Our in-house sculptors engineer subtle 0.2mm recessed parting lines along collar edges, eyes, and color transitions so hand-painters achieve razor-sharp edges without color bleeding.",
+      "Step 2 — High-Resolution SLA 3D Printing & Master Pattern Finishing: Once you approve the 3D turntable render, we print the physical master at 0.025mm layer resolution, hand-sand away every micro-layer line, and assemble multi-part joints cleanly. Every flaw left on the master pattern gets replicated into every cast — which is why we spend extra hours perfecting the physical master before pouring a single gram of silicone.",
+      "Step 3 — Silicone Moulding & Our 70-Cast Retirement Rule: Most quality failures in mass production happen because cheap workshops squeeze 150–200 casts out of one silicone mold. Around cast #80, silicone hardens, tears at sharp edges, and blurs facial details. At Resin Factory, every production silicone mold is strictly retired after 70–80 casts and replaced from the archived master pattern at zero extra tooling charge.",
+      "Step 4 — Vacuum Degassing & Material Selection (PU vs. Polystone): We cast polyurethane (PU) resin for durable 5–20cm figurines and keychains, or stone-filled polystone for heavyweight museum replicas and home decor statues. Vacuum chamber degassing removes trapped micro-bubbles from complex crevices before cure.",
+      "Step 5 — Pantone Bulk Paint Mixing & Golden Sample Sign-Off: Rather than eyeballing small cups of paint, we mix Pantone-matched base colors in bulk batches, paint crisp eyelash contours so faces never look lifeless, and inspect 100% of finished pieces under standardized lighting against your approved golden sample (AQL 2.5).",
+      "Ready to move from 2D concept or STL file to physical production? Send your design to our Shenzhen team — we reply with a transparent mold & unit-price quote within 12 hours, with MOQ starting at 100 units and free 3D sculpting on production orders.",
+    ],
+    imageBlocks: [
+      {
+        afterParagraph: 2,
+        images: [
+          { src: "/pictures/01-3D-sculpt.jpg", alt: "3D digital sculpting for custom resin figurines", caption: "3D Sculpting engineered for moulding" },
+          { src: "/pictures/04-silicone-mould-making.jpg", alt: "Silicone mould making for resin casting", caption: "Precision silicone mould making" }
+        ]
+      },
+      {
+        afterParagraph: 4,
+        images: [
+          { src: "/pictures/05-resin-casting.jpg", alt: "Polyresin and PU resin casting floor", caption: "Vacuum-degassed resin casting" },
+          { src: "/pictures/07-hand-painting.jpg", alt: "Hand-painting resin figurines with Pantone colors", caption: "Pantone-matched hand painting" }
+        ]
+      }
+    ],
+  },
 ];
 
 export const BLOG_SLUGS = BLOG_POSTS.map((p) => p.slug);

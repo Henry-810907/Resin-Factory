@@ -1,0 +1,314 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import Image from "next/image";
+import { notFound } from "next/navigation";
+import { CheckCircle2, ArrowRight, ShieldCheck, Layers, Ruler, Clock, Package } from "lucide-react";
+import { getDictionary } from "@/i18n/get-dictionary";
+import { isLocale, locales, localeMeta, type Locale } from "@/i18n/settings";
+import {
+  PRODUCT_PAGES,
+  PRODUCT_UI_LABELS,
+  getProductPageBySlug,
+} from "@/lib/product-pages";
+import { BreadcrumbJsonLd, FaqJsonLd } from "@/lib/jsonld";
+import PricingGuide from "@/components/PricingGuide";
+
+export const revalidate = 3600;
+const SITE_URL = "https://resin-factory.com";
+
+type Props = { params: { lang: string; slug: string } };
+
+export async function generateStaticParams() {
+  const params: { lang: string; slug: string }[] = [];
+  for (const lang of locales) {
+    for (const p of PRODUCT_PAGES) {
+      params.push({ lang, slug: p.slug });
+    }
+  }
+  return params;
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  if (!isLocale(params.lang)) return {};
+  const lang = params.lang as Locale;
+  const page = getProductPageBySlug(params.slug);
+  if (!page) return { title: "Product not found" };
+
+  const dict = await getDictionary(lang);
+  const title = page.seoTitle[lang];
+  const description = page.seoDesc[lang];
+  const path = `/products/${page.slug}`;
+  const url = `${SITE_URL}/${lang}${path}`;
+
+  const languages: Record<string, string> = {};
+  for (const l of locales) {
+    languages[localeMeta[l].htmlLang] = `${SITE_URL}/${l}${path}`;
+  }
+  languages["x-default"] = `${SITE_URL}/en${path}`;
+
+  return {
+    title,
+    description,
+    alternates: { canonical: url, languages },
+    openGraph: {
+      type: "website",
+      locale: localeMeta[lang].ogLocale,
+      url,
+      siteName: dict.meta.siteName,
+      title,
+      description,
+      images: [{ url: page.image, width: 1200, height: 1200, alt: title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [page.image],
+    },
+  };
+}
+
+export default async function ProductDetailPage({ params }: Props) {
+  if (!isLocale(params.lang)) notFound();
+  const lang = params.lang as Locale;
+  const page = getProductPageBySlug(params.slug);
+  if (!page) notFound();
+
+  const dict = await getDictionary(lang);
+  const ui = PRODUCT_UI_LABELS[lang];
+  const cat = dict.productCategories.categories[page.categoryIndex];
+  const highlights = page.highlights[lang];
+  const useCases = page.useCases[lang];
+  const faqs = page.faqs[lang];
+  const siblings = PRODUCT_PAGES.filter((p) => p.slug !== page.slug).slice(0, 4);
+
+  const productJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: cat.title,
+    description: page.seoDesc[lang],
+    image: `${SITE_URL}${page.image}`,
+    brand: { "@type": "Brand", name: dict.meta.siteName },
+    manufacturer: { "@id": `${SITE_URL}/#organization` },
+    material: page.material,
+  };
+
+  return (
+    <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: ui.breadcrumbHome, url: `/${lang}` },
+          { name: ui.breadcrumbProducts, url: `/${lang}/products` },
+          { name: cat.title, url: `/${lang}/products/${page.slug}` },
+        ]}
+      />
+      <FaqJsonLd items={faqs} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
+      />
+
+      {/* Hero */}
+      <section className="bg-slate-50 border-b border-slate-200 py-10 md:py-16">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6">
+          <nav className="text-xs sm:text-sm text-slate-500 mb-6 flex flex-wrap items-center gap-2">
+            <Link href={`/${lang}`} className="hover:text-brand-orange transition">
+              {ui.breadcrumbHome}
+            </Link>
+            <span>/</span>
+            <Link href={`/${lang}/products`} className="hover:text-brand-orange transition">
+              {ui.breadcrumbProducts}
+            </Link>
+            <span>/</span>
+            <span className="text-slate-800 font-medium">{cat.title}</span>
+          </nav>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-7">
+              <p className="text-xs uppercase tracking-[0.2em] text-brand-orange font-bold mb-3">
+                {dict.productCategories.kicker}
+              </p>
+              <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-brand-dark tracking-tight mb-4">
+                {cat.title}
+              </h1>
+              <p className="text-base sm:text-lg text-slate-600 leading-relaxed mb-6">
+                {page.seoDesc[lang]}
+              </p>
+
+              <div className="flex flex-wrap gap-3 mb-6">
+                <Link
+                  href={`/${lang}/contact`}
+                  className="inline-flex items-center gap-2 bg-brand-orange hover:bg-brand-orangeDark text-white font-semibold px-6 py-3 rounded-full transition text-sm sm:text-base shadow-sm"
+                >
+                  <span>{ui.ctaButton}</span>
+                  <ArrowRight size={16} />
+                </Link>
+                <Link
+                  href={`/${lang}/products`}
+                  className="inline-flex items-center gap-2 bg-white hover:bg-slate-100 text-brand-dark border border-slate-300 font-semibold px-5 py-3 rounded-full transition text-sm sm:text-base"
+                >
+                  {ui.viewAllProducts}
+                </Link>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5">
+              <div className="relative w-full aspect-square rounded-2xl overflow-hidden shadow-md border border-slate-200 bg-white">
+                <Image
+                  src={page.image}
+                  alt={cat.title}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  className="object-cover"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Specs */}
+      <section className="bg-white py-10 md:py-14">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6">
+          <h2 className="text-2xl sm:text-3xl font-bold text-brand-dark mb-6">
+            {ui.specsTitle}
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {[
+              { icon: Package, label: ui.moqLabel, val: page.moq },
+              { icon: Ruler, label: ui.sizeLabel, val: page.sizeRange },
+              { icon: Layers, label: ui.materialLabel, val: page.material },
+              { icon: Clock, label: ui.sampleLabel, val: page.sampleLeadTime },
+              { icon: Clock, label: ui.productionLabel, val: page.productionLeadTime },
+              { icon: ShieldCheck, label: ui.certLabel, val: page.certifications },
+            ].map((item, idx) => (
+              <div
+                key={idx}
+                className="bg-slate-50 border border-slate-200 rounded-xl p-5 flex items-start gap-3"
+              >
+                <item.icon className="w-5 h-5 text-brand-orange flex-shrink-0 mt-0.5" />
+                <div>
+                  <div className="text-xs uppercase tracking-wider text-slate-500 font-semibold mb-1">
+                    {item.label}
+                  </div>
+                  <div className="text-sm sm:text-base font-bold text-brand-dark">
+                    {item.val}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Highlights & Use Cases */}
+      <section className="bg-slate-50 py-10 md:py-14 border-y border-slate-200">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="bg-white rounded-xl border border-slate-200 p-6 md:p-8">
+            <h2 className="text-xl sm:text-2xl font-bold text-brand-dark mb-5">
+              {ui.highlightsTitle}
+            </h2>
+            <ul className="space-y-3">
+              {highlights.map((h, i) => (
+                <li key={i} className="flex items-start gap-3 text-slate-700 text-sm sm:text-base">
+                  <CheckCircle2 className="w-5 h-5 text-brand-orange flex-shrink-0 mt-0.5" />
+                  <span>{h}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="bg-white rounded-xl border border-slate-200 p-6 md:p-8">
+            <h2 className="text-xl sm:text-2xl font-bold text-brand-dark mb-5">
+              {ui.useCasesTitle}
+            </h2>
+            <ul className="space-y-3">
+              {useCases.map((u, i) => (
+                <li key={i} className="flex items-start gap-3 text-slate-700 text-sm sm:text-base">
+                  <span className="w-6 h-6 rounded-full bg-brand-orange/10 text-brand-orange font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">
+                    {i + 1}
+                  </span>
+                  <span>{u}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* Transparent Pricing Guide */}
+      <PricingGuide dict={dict.pricingGuide} lang={lang} />
+
+      {/* FAQ */}
+      <section className="bg-slate-50 py-10 md:py-14 border-t border-slate-200">
+        <div className="max-w-4xl mx-auto px-5 sm:px-6">
+          <h2 className="text-2xl sm:text-3xl font-bold text-brand-dark mb-6 text-center">
+            {ui.faqTitle}
+          </h2>
+          <div className="space-y-4">
+            {faqs.map((f, i) => (
+              <div key={i} className="bg-white border border-slate-200 rounded-xl p-6">
+                <h3 className="text-base sm:text-lg font-bold text-brand-dark mb-2">{f.q}</h3>
+                <p className="text-slate-600 text-sm sm:text-base leading-relaxed">{f.a}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Related Product Lines */}
+      <section className="bg-white py-10 md:py-14">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6">
+          <h2 className="text-xl sm:text-2xl font-bold text-brand-dark mb-6">
+            {ui.viewAllProducts}
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {siblings.map((s) => {
+              const sCat = dict.productCategories.categories[s.categoryIndex];
+              return (
+                <Link
+                  key={s.slug}
+                  href={`/${lang}/products/${s.slug}`}
+                  className="group bg-slate-50 rounded-xl overflow-hidden border border-slate-200 hover:border-brand-orange hover:shadow-md transition"
+                >
+                  <div className="relative w-full aspect-square">
+                    <Image
+                      src={s.image}
+                      alt={sCat.title}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 25vw"
+                      className="object-cover group-hover:scale-105 transition duration-300"
+                    />
+                  </div>
+                  <div className="p-4">
+                    <h3 className="font-bold text-brand-dark text-sm sm:text-base mb-1 group-hover:text-brand-orange transition">
+                      {sCat.title}
+                    </h3>
+                    <span className="text-xs font-semibold text-brand-orange">{ui.cardCta}</span>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Bottom CTA */}
+      <section className="bg-brand-dark text-white py-12 md:py-16">
+        <div className="max-w-4xl mx-auto px-5 sm:px-6 text-center">
+          <h2 className="text-2xl sm:text-3xl font-bold mb-4">{ui.ctaTitle}</h2>
+          <p className="text-slate-300 mb-8 max-w-2xl mx-auto text-base sm:text-lg">
+            {ui.ctaSubtitle}
+          </p>
+          <Link
+            href={`/${lang}/contact`}
+            className="inline-block bg-brand-orange hover:bg-brand-orange/90 text-white font-semibold px-7 py-3 rounded-full transition text-sm sm:text-base"
+          >
+            {ui.ctaButton}
+          </Link>
+        </div>
+      </section>
+    </>
+  );
+}

@@ -1,7 +1,10 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { Dictionary } from "@/i18n/get-dictionary";
+import type { Locale } from "@/i18n/settings";
+import { PRODUCT_PAGE_SLUGS, PRODUCT_UI_LABELS } from "@/lib/product-pages";
 
-type Props = { dict: Dictionary["productCategories"] };
+type Props = { dict: Dictionary["productCategories"]; lang: Locale };
 
 const IMAGES = [
   "/pictures/ip-based-resin-figurines.jpg",
@@ -15,7 +18,8 @@ const IMAGES = [
   "/pictures/resin-keychains.jpg",
 ];
 
-export default function ProductCategories({ dict }: Props) {
+export default function ProductCategories({ dict, lang }: Props) {
+  const ui = PRODUCT_UI_LABELS[lang];
   return (
     <section className="bg-slate-50 py-6 md:py-12">
       <div className="max-w-7xl mx-auto px-5 sm:px-6">
@@ -27,7 +31,11 @@ export default function ProductCategories({ dict }: Props) {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
           {dict.categories.map((cat, i) => (
-            <div key={cat.title} className="bg-white rounded-xl overflow-hidden shadow-sm border border-slate-200 hover:shadow-md hover:-translate-y-1 transition">
+            <Link
+              key={cat.title}
+              href={`/${lang}/products/${PRODUCT_PAGE_SLUGS[i]}`}
+              className="group block bg-white rounded-xl overflow-hidden shadow-sm border border-slate-200 hover:border-brand-orange hover:shadow-md hover:-translate-y-1 transition"
+            >
               <div className="relative w-full aspect-square">
                 <Image
                   src={IMAGES[i]}
@@ -35,14 +43,17 @@ export default function ProductCategories({ dict }: Props) {
                   fill
                   sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
                   quality={85}
-                  className="object-cover"
+                  className="object-cover group-hover:scale-105 transition duration-300"
                 />
               </div>
               <div className="p-5">
-                <h3 className="text-base sm:text-lg font-bold text-brand-dark mb-2">{cat.title}</h3>
-                <p className="text-slate-600 leading-relaxed text-sm">{cat.desc}</p>
+                <h3 className="text-base sm:text-lg font-bold text-brand-dark group-hover:text-brand-orange transition mb-2">{cat.title}</h3>
+                <p className="text-slate-600 leading-relaxed text-sm mb-3">{cat.desc}</p>
+                <span className="inline-block text-xs sm:text-sm font-semibold text-brand-orange">
+                  {ui.cardCta}
+                </span>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
       </div>

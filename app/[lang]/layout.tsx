@@ -103,7 +103,6 @@ export default async function LangLayout({ children, params }: LayoutProps) {
         description: dict.meta.defaultDescription,
         sameAs: [
           "https://www.linkedin.com/company/resin-factory",
-          "https://www.alibaba.com/",
         ],
         knowsAbout: [
           "Custom resin figurine manufacturing",
@@ -131,7 +130,7 @@ export default async function LangLayout({ children, params }: LayoutProps) {
     <>
       <DirUpdater lang={lang} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
-      <Header dict={dict.header} lang={lang} />
+      <Header dict={dict.header} productCategories={dict.productCategories.categories} lang={lang} />
       <main id="main">{children}</main>
       <Footer dict={dict.footer} navDict={dict.header.nav} lang={lang} />
     </>
