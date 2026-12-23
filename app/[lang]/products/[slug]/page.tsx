@@ -91,6 +91,15 @@ export default async function ProductDetailPage({ params }: Props) {
     brand: { "@type": "Brand", name: dict.meta.siteName },
     manufacturer: { "@id": `${SITE_URL}/#organization` },
     material: page.material,
+    offers: {
+      "@type": "AggregateOffer",
+      priceCurrency: "USD",
+      lowPrice: "3",
+      highPrice: "500",
+      offerCount: 1,
+      availability: "https://schema.org/InStock",
+      url: `${SITE_URL}/${lang}/contact`,
+    },
   };
 
   return (
