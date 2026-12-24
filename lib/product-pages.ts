@@ -27,6 +27,7 @@ export const PRODUCT_PAGE_SLUGS = [
   "car-dashboard-figurines",
   "blind-box-series",
   "custom-resin-keychains",
+  "custom-resin-statues",
 ] as const;
 
 export const PRODUCT_UI_LABELS: Record<
@@ -67,7 +68,7 @@ export const PRODUCT_UI_LABELS: Record<
     ctaTitle: "Ready to Manufacture Your Custom Resin Project?",
     ctaSubtitle: "Send your sketch, 3D file, or concept — our engineers reply with a free quote within 12 hours.",
     ctaButton: "Get Free 12-Hour Quote",
-    viewAllProducts: "Explore All 9 Resin Product Lines",
+    viewAllProducts: "Explore All 10 Resin Product Lines",
     cardCta: "View Specs & MOQ →",
   },
   de: {
@@ -86,7 +87,7 @@ export const PRODUCT_UI_LABELS: Record<
     ctaTitle: "Bereit für Ihr individuelles Kunstharz-Projekt?",
     ctaSubtitle: "Senden Sie Skizze oder 3D-Datei — wir antworten innerhalb von 12 Stunden mit einem kostenlosen Angebot.",
     ctaButton: "Kostenloses 12h-Angebot anfordern",
-    viewAllProducts: "Alle 9 Kunstharz-Produktlinien ansehen",
+    viewAllProducts: "Alle 10 Kunstharz-Produktlinien ansehen",
     cardCta: "Details & MOQ ansehen →",
   },
   fr: {
@@ -105,7 +106,7 @@ export const PRODUCT_UI_LABELS: Record<
     ctaTitle: "Prêt à lancer votre figurine en résine sur mesure ?",
     ctaSubtitle: "Envoyez votre croquis ou fichier 3D — devis gratuit sous 12 heures.",
     ctaButton: "Obtenir un devis sous 12h",
-    viewAllProducts: "Voir nos 9 gammes en résine",
+    viewAllProducts: "Voir nos 10 gammes en résine",
     cardCta: "Voir les détails & MOQ →",
   },
   es: {
@@ -124,7 +125,7 @@ export const PRODUCT_UI_LABELS: Record<
     ctaTitle: "¿Listo para fabricar sus figuras de resina personalizadas?",
     ctaSubtitle: "Envíe su boceto o archivo 3D y reciba cotización gratuita en 12 horas.",
     ctaButton: "Solicitar cotización en 12h",
-    viewAllProducts: "Explorar las 9 líneas de resina",
+    viewAllProducts: "Explorar las 10 líneas de resina",
     cardCta: "Ver detalles y MOQ →",
   },
   ja: {
@@ -143,7 +144,7 @@ export const PRODUCT_UI_LABELS: Record<
     ctaTitle: "オリジナルレジン製品の製作をご検討中ですか？",
     ctaSubtitle: "デザイン画や3Dデータをお送りください。12時間以内に無料でお見積りいたします。",
     ctaButton: "12時間以内に無料見積り",
-    viewAllProducts: "9つのレジン製品ラインを見る",
+    viewAllProducts: "10つのレジン製品ラインを見る",
     cardCta: "仕様・MOQを見る →",
   },
   ko: {
@@ -162,7 +163,7 @@ export const PRODUCT_UI_LABELS: Record<
     ctaTitle: "맞춤형 레진 피규어 제작을 시작하시겠습니까?",
     ctaSubtitle: "디자인 스케치나 3D 파일을 보내주시면 12시간 이내에 무료 견적을 회신합니다.",
     ctaButton: "12시간 내 무료 견적 받기",
-    viewAllProducts: "9개 레진 제품 라인 전체 보기",
+    viewAllProducts: "10개 레진 제품 라인 전체 보기",
     cardCta: "사양 및 MOQ 보기 →",
   },
   ar: {
@@ -181,7 +182,7 @@ export const PRODUCT_UI_LABELS: Record<
     ctaTitle: "هل أنت مستعد لتصنيع مجسمات الراتنج المخصصة؟",
     ctaSubtitle: "أرسل تصميمك أو ملف 3D وسنرد عليك بعرض سعر مجاني خلال 12 ساعة.",
     ctaButton: "احصل على عرض سعر خلال 12 ساعة",
-    viewAllProducts: "استكشف جميع خطوط منتجات الراتنج التسعة",
+    viewAllProducts: "استكشف جميع خطوط منتجات الراتنج العشرة",
     cardCta: "عرض المواصفات و MOQ ←",
   },
 };
@@ -1192,6 +1193,118 @@ export const PRODUCT_PAGES: ProductPageSpec[] = [
       ar: [
         { q: "هل تتحمل ميداليات الراتنج الاستخدام اليومي؟", a: "نعم، نصنعها من راتنج PU المقاوم للصدمات مع حلقات معدنية مختبرة." },
         { q: "هل توفرون بطاقات عرض وتغليف مخصص؟", a: "نعم، نوفر بطاقات مطبوعة وأكياس OPP أو علب صغيرة بدءًا من 100 قطعة." },
+      ],
+    },
+  },
+  {
+    slug: "custom-resin-statues",
+    categoryIndex: 9,
+    image: "/pictures/custom-resin-statues.jpg",
+    moq: "100 pcs",
+    sizeRange: "8–45 cm (medium display)",
+    material: "Polystone / PU Resin (FRP for large outdoor)",
+    sampleLeadTime: "15 business days",
+    productionLeadTime: "~20 days",
+    certifications: "CE / EN71 / ASTM F963 / Drop-Test Packaging",
+    seoTitle: {
+      en: "Custom Resin Statue & Sculpture Manufacturer | MOQ 100 China Factory",
+      de: "Hersteller für Harz-Statuen & Skulpturen | MOQ 100",
+      fr: "Fabricant de statues & sculptures en résine sur mesure | MOQ 100",
+      es: "Fabricante de estatuas y esculturas de resina | MOQ 100",
+      ja: "カスタムレジン彫刻・スタチューOEM製造 | MOQ 100個",
+      ko: "맞춤형 레진 조각상·스태츄 제조 공장 | MOQ 100개",
+      ar: "مصنع تماثيل ومنحوتات الراتنج المخصصة | MOQ 100",
+    },
+    seoDesc: {
+      en: "Direct China resin statue factory for custom sculptures, busts, and decorative statues. Polystone or PU resin, hand-painted, 15-day sampling, MOQ 100, global DDP shipping.",
+      de: "Direkte Fabrik für maßgefertigte Harz-Statuen, Büsten und Deko-Skulpturen. Polystone oder PU-Harz, handbemalt, 15-Tage-Muster, MOQ 100.",
+      fr: "Usine directe en Chine de statues, bustes et sculptures décoratives en résine. Polystone ou PU, peints à la main, échantillon en 15 jours, MOQ 100.",
+      es: "Fábrica directa en China de estatuas, bustos y esculturas decorativas de resina. Polystone o PU, pintado a mano, muestra en 15 días, MOQ 100.",
+      ja: "カスタム彫刻・胸像・装飾スタチューのレジン直営工場。ポリストーン/PUレジン対応、手塗り仕上げ、サンプル15日、MOQ 100個。",
+      ko: "맞춤형 조각상·흉상·장식 스태츄 레진 직영 공장. 폴리스톤/PU 레진, 수작업 채색, 샘플 15일, MOQ 100개.",
+      ar: "مصنع مباشر في الصين للتماثيل والنحتيات الزخرفية من الراتنج. بولستون أو PU، مرسومة يدويًا، عينة خلال 15 يومًا، حد أدنى 100 قطعة.",
+    },
+    highlights: {
+      en: [
+        "Museum-grade polystone busts and statues with cold stone-like weight and matte finish",
+        "High-fidelity 3D sculpting captures facial likeness, drapery, and fine surface detail",
+        "Hand-painted with Pantone color matching and water-slide decals for crisp logos",
+        "Fragile-safe EPE foam inner packaging and wooden-crate export packing",
+      ],
+      de: [
+        "Museumsreife Polystone-Büsten mit steinähnlichem Gewicht und matter Optik",
+        "Originalgetreue 3D-Bildhauerei für Gesichtszüge, Faltenwurf und feinste Details",
+        "Handbemalung mit Pantone-Farbabgleich und Wasser-Schiebebildern für präzise Logos",
+        "Bruchsichere EPE-Schaumverpackung und Holzkisten für den Export",
+      ],
+      fr: [
+        "Bustes et statues en polystone qualité musée au toucher froid et finition mate",
+        "Sculpture 3D haute fidélité pour traits du visage, drapés et fins détails",
+        "Peint à la main avec correspondance Pantone et décalcomanies à l'eau pour logos nets",
+        "Emballage mousse EPE anti-casse et caisses bois pour l'export",
+      ],
+      es: [
+        "Bustos y estatuas de polystone calidad museo con tacto frío y acabado mate",
+        "Esculpido 3D de alta fidelidad para rasgos faciales, pliegues y detalles finos",
+        "Pintado a mano con correspondencia Pantone y calcomanías al agua para logos nítidos",
+        "Embalaje EPE antifracturas y cajas de madera para exportación",
+      ],
+      ja: [
+        "石材を思わせる重量感とマット質感の美術館級ポリストーン製胸像・スタチュー",
+        "顔の造形・衣のひだ・微細なディテールまで再現する高精度3D彫刻",
+        "Pantone調色の手塗り仕上げ＋水転写デカールでロゴも鮮明に",
+        "破損防止EPE内装と輸出用木箱梱包",
+      ],
+      ko: [
+        "석재 같은 무게감과 무광 질감의 뮤지엄급 폴리스톤 흉상·스태츄",
+        "얼굴 표정·옷 주름·미세 디테일까지 재현하는 고정밀 3D 조각",
+        "팬톤 조색 수작업 채색과 수전사 데칼로 선명한 로고 구현",
+        "파손 방지 EPE 폼 내장 및 수출용 목재 크레이트 포장",
+      ],
+      ar: [
+        "تماثيل وتماثيل نصفية من البولستون بجودة المتاحف وملمس حجري بارد",
+        "نحت ثلاثي الأبعاد عالي الدقة لملامح الوجه والتفاصيل الدقيقة",
+        "تلوين يدوي بمطابقة ألوان بانتون وشارات مائية لشعارات واضحة",
+        "تغليف إسفنجي EPE واقٍ وصناديق خشبية للتصدير",
+      ],
+    },
+    useCases: {
+      en: ["Art gallery & museum limited editions", "Home decor & interior design brands", "Award trophies & recognition statues", "Commemorative & heritage bust replicas"],
+      de: ["Limitierte Editionen für Galerien & Museen", "Home-Deco- & Interior-Marken", "Preisstatuen & Auszeichnungen", "Gedenk- & Kulturerbe-Büsten"],
+      fr: ["Éditions limitées galeries & musées", "Marques de décoration d'intérieur", "Trophées & statues de récompense", "Bustes commémoratifs & patrimoniaux"],
+      es: ["Ediciones limitadas para galerías y museos", "Marcas de decoración e interiorismo", "Trofeos y estatuas de reconocimiento", "Bustos conmemorativos y patrimoniales"],
+      ja: ["ギャラリー・美術館の限定エディション", "インテリア・ホームデコブランド", "表彰トロフィー・顕彰スタチュー", "記念・文化財の胸像レプリカ"],
+      ko: ["갤러리·박물관 한정판", "홈데코·인테리어 브랜드", "시상 트로피·표창 스태츄", "기념·헤리티지 흉상 레플리카"],
+      ar: ["إصدارات محدودة للمعارض والمتاحف", "علامات الديكور والتصميم الداخلي", "جوائز وتماثيل التكريم", "تماثيل نصفية تذكارية وتراثية"],
+    },
+    faqs: {
+      en: [
+        { q: "What size of resin statues can you make?", a: "We cast medium display statues from 8 to 45 cm in polystone or PU resin. For large outdoor pieces over 1 meter, we use fiberglass-reinforced resin (FRP) with UV coating." },
+        { q: "Why choose resin over ceramic or bronze for statues?", a: "Resin delivers the same premium stone or bronze look at a fraction of the tooling cost, with MOQ from 100 pieces and no kiln or foundry minimums." },
+      ],
+      de: [
+        { q: "Welche Statuen-Größen können Sie fertigen?", a: "Wir gießen mittlere Ausstellungsstatuen von 8 bis 45 cm aus Polystone oder PU-Harz. Für große Outdoor-Stücke über 1 Meter nutzen wir glasfaserverstärkten Kunststoff (FRP) mit UV-Beschichtung." },
+        { q: "Warum Harz statt Keramik oder Bronze?", a: "Harz bietet denselben edlen Stein- oder Bronze-Look zu einem Bruchteil der Werkzeugkosten, mit MOQ ab 100 Stück und ohne Brennofen-Mindestmengen." },
+      ],
+      fr: [
+        { q: "Quelles tailles de statues pouvez-vous produire ?", a: "Nous coulons des statues d'exposition moyennes de 8 à 45 cm en polystone ou PU. Pour les grandes pièces d'extérieur de plus d'1 m, nous utilisons de la résine renforcée de fibre de verre (FRP) avec vernis UV." },
+        { q: "Pourquoi la résine plutôt que la céramique ou le bronze ?", a: "La résine offre le même aspect pierre ou bronze haut de gamme à une fraction du coût d'outillage, avec MOQ dès 100 pièces." },
+      ],
+      es: [
+        { q: "¿Qué tamaños de estatuas pueden fabricar?", a: "Fundimos estatuas medianas de 8 a 45 cm en polystone o PU. Para piezas de exterior de más de 1 metro usamos resina reforzada con fibra de vidrio (FRP) con capa UV." },
+        { q: "¿Por qué resina en lugar de cerámica o bronce?", a: "La resina ofrece el mismo acabado premium de piedra o bronce a una fracción del costo de moldeo, con MOQ desde 100 piezas." },
+      ],
+      ja: [
+        { q: "どのサイズのスタチューまで製作できますか？", a: "ポリストーンまたはPUレジンで8〜45cmのディスプレイ用スタチューを製作します。1mを超える大型屋外作品にはUVコーティングを施したFRP（繊維強化プラスチック）を使用します。" },
+        { q: "陶磁器やブロンズではなくレジンを選ぶ理由は？", a: "レジンは石材やブロンズと同等の高級感を、金型費用を大幅に抑えて実現でき、MOQ 100個から対応します。" },
+      ],
+      ko: [
+        { q: "어떤 크기의 스태츄까지 제작 가능한가요?", a: "폴리스톤 또는 PU 레진으로 8~45cm 디스플레이용 스태츄를 제작합니다. 1m를 넘는 대형 야외 작품에는 UV 코팅 처리된 FRP(섬유강화플라스틱)를 사용합니다." },
+        { q: "도자기나 브론즈 대신 레진을 선택하는 이유는?", a: "레진은 석재·브론즈와 동등한 프리미엄 질감을 금형 비용을 크게 줄여 구현하며, MOQ 100개부터 가능합니다." },
+      ],
+      ar: [
+        { q: "ما أحجام التماثيل التي يمكنكم تصنيعها؟", a: "نصنع تماثيل عرض متوسطة من 8 إلى 45 سم من البولستون أو راتنج PU. وللقطع الخارجية الكبيرة التي تتجاوز مترًا نستخدم الراتنج المقوى بالألياف الزجاجية (FRP) مع طلاء حماية من الأشعة فوق البنفسجية." },
+        { q: "لماذا نختار الراتنج بدلاً من السيراميك أو البرونز؟", a: "يمنح الراتنج المظهر الفاخر للحجر أو البرونز بجزء بسيط من تكلفة القوالب، مع حد أدنى من 100 قطعة ودون قيود الأفران." },
       ],
     },
   },
