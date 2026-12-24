@@ -30,7 +30,8 @@ export default function ProductCategories({ dict, lang }: Props) {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
-          {dict.categories.map((cat, i) => (
+          {/* 首页保持 3×3 = 9 个产品线；第 10 个（Resin Statues）只在导航菜单与 /products 列表展示 */}
+          {dict.categories.slice(0, 9).map((cat, i) => (
             <Link
               key={cat.title}
               href={`/${lang}/products/${PRODUCT_PAGE_SLUGS[i]}`}
