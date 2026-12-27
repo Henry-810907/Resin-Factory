@@ -300,6 +300,24 @@ export default async function ProductDetailPage({ params }: Props) {
       {/* Transparent Pricing Guide */}
       <PricingGuide dict={dict.pricingGuide} lang={lang} />
 
+      {/* Mid-page conversion strip */}
+      <section className="bg-brand-orange py-10 md:py-12">
+        <div className="max-w-4xl mx-auto px-5 sm:px-6 text-center">
+          <h2 className="text-2xl md:text-3xl font-bold text-white mb-3">
+            {ui.midCtaTitle}
+          </h2>
+          <p className="text-orange-50 text-sm sm:text-base mb-6 max-w-2xl mx-auto">
+            {ui.midCtaSubtitle}
+          </p>
+          <Link
+            href={`/${lang}/contact`}
+            className="inline-block bg-white text-brand-orange font-bold px-8 py-3.5 rounded-full transition hover:bg-orange-50 text-sm sm:text-base"
+          >
+            {ui.ctaButton}
+          </Link>
+        </div>
+      </section>
+
       {/* FAQ */}
       <section className="bg-slate-50 py-10 md:py-14 border-t border-slate-200">
         <div className="max-w-4xl mx-auto px-5 sm:px-6">

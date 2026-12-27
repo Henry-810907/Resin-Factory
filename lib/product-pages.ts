@@ -56,6 +56,8 @@ export const PRODUCT_UI_LABELS: Record<
     casesTitle: string;
     casesSubtitle: string;
     caseBadge: string;
+    midCtaTitle: string;
+    midCtaSubtitle: string;
   }
 > = {
   en: {
@@ -79,6 +81,8 @@ export const PRODUCT_UI_LABELS: Record<
     casesTitle: "Real Dioramas From Our Factory",
     casesSubtitle: "Every piece below is a complete diorama — a full miniature scene, not a single figurine.",
     caseBadge: "REAL DIORAMA",
+    midCtaTitle: "Send Your Design — Get a Quote in 12 Hours",
+    midCtaSubtitle: "Our engineers review your sketch, 3D file or concept and reply with transparent pricing.",
   },
   de: {
     breadcrumbHome: "Startseite",
@@ -101,6 +105,8 @@ export const PRODUCT_UI_LABELS: Record<
     casesTitle: "Echte Dioramen aus unserer Fabrik",
     casesSubtitle: "Jedes Stück unten ist ein komplettes Diorama — eine vollständige Miniaturszene, keine einzelne Figur.",
     caseBadge: "ECHTES DIORAMA",
+    midCtaTitle: "Senden Sie Ihr Design — Angebot in 12 Stunden",
+    midCtaSubtitle: "Unsere Ingenieure prüfen Ihre Skizze oder 3D-Datei und antworten mit transparenter Preisgestaltung.",
   },
   fr: {
     breadcrumbHome: "Accueil",
@@ -123,6 +129,8 @@ export const PRODUCT_UI_LABELS: Record<
     casesTitle: "De vrais dioramas de notre usine",
     casesSubtitle: "Chaque pièce ci-dessous est un diorama complet — une scène miniature entière, pas une simple figurine.",
     caseBadge: "VRAI DIORAMA",
+    midCtaTitle: "Envoyez votre design — devis sous 12 heures",
+    midCtaSubtitle: "Nos ingénieurs examinent votre croquis ou fichier 3D et répondent avec une tarification transparente.",
   },
   es: {
     breadcrumbHome: "Inicio",
@@ -145,6 +153,8 @@ export const PRODUCT_UI_LABELS: Record<
     casesTitle: "Dioramas reales de nuestra fábrica",
     casesSubtitle: "Cada pieza de abajo es un diorama completo — una escena en miniatura entera, no una sola figura.",
     caseBadge: "DIORAMA REAL",
+    midCtaTitle: "Envía tu diseño — cotización en 12 horas",
+    midCtaSubtitle: "Nuestros ingenieros revisan tu boceto o archivo 3D y responden con precios transparentes.",
   },
   ja: {
     breadcrumbHome: "ホーム",
@@ -167,6 +177,8 @@ export const PRODUCT_UI_LABELS: Record<
     casesTitle: "当社工場製の実物ジオラマ",
     casesSubtitle: "下の各作品は完全なジオラマ — 単体フィギュアではなく、丸ごとのミニチュアシーンです。",
     caseBadge: "実物ジオラマ",
+    midCtaTitle: "デザインを送るだけ — 12時間以内にお見積り",
+    midCtaSubtitle: "弊社エンジニアがスケッチや3Dデータを確認し、透明な価格で回答します。",
   },
   ko: {
     breadcrumbHome: "홈",
@@ -189,6 +201,8 @@ export const PRODUCT_UI_LABELS: Record<
     casesTitle: "당사 공장에서 제작한 실제 디오라마",
     casesSubtitle: "아래 모든 작품은 완전한 디오라마 — 단일 피규어가 아닌 통째의 미니어처 씬입니다.",
     caseBadge: "실제 디오라마",
+    midCtaTitle: "디자인만 보내세요 — 12시간 내 견적",
+    midCtaSubtitle: "당사 엔지니어가 스케치나 3D 파일을 검토하고 투명한 가격으로 답변합니다.",
   },
   ar: {
     breadcrumbHome: "الرئيسية",
@@ -211,6 +225,8 @@ export const PRODUCT_UI_LABELS: Record<
     casesTitle: "ديوراما حقيقية من مصنعنا",
     casesSubtitle: "كل قطعة أدناه ديوراما كاملة — مشهد مصغّر متكامل، وليس مجرد شكل واحد.",
     caseBadge: "ديوراما حقيقية",
+    midCtaTitle: "أرسل تصميمك — عرض سعر خلال 12 ساعة",
+    midCtaSubtitle: "يراجع مهندسونا رسمك أو ملف 3D ويردون بأسعار شفافة.",
   },
 };
 
