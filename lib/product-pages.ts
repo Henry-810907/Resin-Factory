@@ -1315,7 +1315,7 @@ export const PRODUCT_PAGES: ProductPageSpec[] = [
     image: "/custom-resin-diorama-garden-scene.jpg",
     moq: "100 pcs",
     sizeRange: "10–60 cm scene / multi-piece",
-    material: "Polyresin / PU Resin + Wood, Foam & Acrylic",
+    material: "Polyresin / PU / Epoxy (clear water & transparent parts) + Wood, Foam & Acrylic",
     sampleLeadTime: "15 business days",
     productionLeadTime: "~20 days",
     certifications: "Hand-Painted Detail / ISTA Drop-Tested Packing / EN71 Available",
