@@ -257,6 +257,45 @@ export default async function ProductDetailPage({ params }: Props) {
         </div>
       </section>
 
+      {/* Real Case Gallery (multi-scene lines only) */}
+      {page.caseImages && page.caseImages.length > 0 && (
+        <section className="bg-white py-10 md:py-14 border-t border-slate-200">
+          <div className="max-w-7xl mx-auto px-5 sm:px-6">
+            <h2 className="text-2xl sm:text-3xl font-bold text-brand-dark mb-3 text-center">
+              {ui.casesTitle}
+            </h2>
+            <p className="text-center text-slate-600 text-sm sm:text-base max-w-3xl mx-auto mb-8">
+              {ui.casesSubtitle}
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {page.caseImages.map((c, i) => (
+                <figure
+                  key={i}
+                  className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm flex flex-col"
+                >
+                  <div className="relative w-full aspect-[4/3]">
+                    <Image
+                      src={c.src}
+                      alt={c.caption[lang]}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 50vw"
+                      className="object-cover"
+                    />
+                  </div>
+                  <figcaption className="p-4 sm:p-5 text-sm sm:text-base text-slate-700 leading-relaxed">
+                    <span className="inline-block bg-brand-orange/10 text-brand-orange text-xs font-bold px-2.5 py-1 rounded-full mb-2">
+                      {ui.caseBadge}
+                    </span>
+                    <br />
+                    {c.caption[lang]}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* Transparent Pricing Guide */}
       <PricingGuide dict={dict.pricingGuide} lang={lang} />
 

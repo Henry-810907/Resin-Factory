@@ -5,6 +5,7 @@ export type ProductPageSpec = {
   categoryIndex: number; // matches dict.productCategories.categories[i]
   image: string;
   secondImage?: string; // optional second hero image (multi-scene lines)
+  caseImages?: { src: string; caption: Record<Locale, string> }[]; // optional real-case gallery
   moq: string;
   sizeRange: string;
   material: string;
@@ -52,6 +53,9 @@ export const PRODUCT_UI_LABELS: Record<
     ctaButton: string;
     viewAllProducts: string;
     cardCta: string;
+    casesTitle: string;
+    casesSubtitle: string;
+    caseBadge: string;
   }
 > = {
   en: {
@@ -72,6 +76,9 @@ export const PRODUCT_UI_LABELS: Record<
     ctaButton: "Get Free 12-Hour Quote",
     viewAllProducts: "Explore All 11 Resin Product Lines",
     cardCta: "View Specs & MOQ →",
+    casesTitle: "Real Dioramas From Our Factory",
+    casesSubtitle: "Every piece below is a complete diorama — a full miniature scene, not a single figurine.",
+    caseBadge: "REAL DIORAMA",
   },
   de: {
     breadcrumbHome: "Startseite",
@@ -91,6 +98,9 @@ export const PRODUCT_UI_LABELS: Record<
     ctaButton: "Kostenloses 12h-Angebot anfordern",
     viewAllProducts: "Alle 11 Kunstharz-Produktlinien ansehen",
     cardCta: "Details & MOQ ansehen →",
+    casesTitle: "Echte Dioramen aus unserer Fabrik",
+    casesSubtitle: "Jedes Stück unten ist ein komplettes Diorama — eine vollständige Miniaturszene, keine einzelne Figur.",
+    caseBadge: "ECHTES DIORAMA",
   },
   fr: {
     breadcrumbHome: "Accueil",
@@ -110,6 +120,9 @@ export const PRODUCT_UI_LABELS: Record<
     ctaButton: "Obtenir un devis sous 12h",
     viewAllProducts: "Voir nos 11 gammes en résine",
     cardCta: "Voir les détails & MOQ →",
+    casesTitle: "De vrais dioramas de notre usine",
+    casesSubtitle: "Chaque pièce ci-dessous est un diorama complet — une scène miniature entière, pas une simple figurine.",
+    caseBadge: "VRAI DIORAMA",
   },
   es: {
     breadcrumbHome: "Inicio",
@@ -129,6 +142,9 @@ export const PRODUCT_UI_LABELS: Record<
     ctaButton: "Solicitar cotización en 12h",
     viewAllProducts: "Explorar las 11 líneas de resina",
     cardCta: "Ver detalles y MOQ →",
+    casesTitle: "Dioramas reales de nuestra fábrica",
+    casesSubtitle: "Cada pieza de abajo es un diorama completo — una escena en miniatura entera, no una sola figura.",
+    caseBadge: "DIORAMA REAL",
   },
   ja: {
     breadcrumbHome: "ホーム",
@@ -148,6 +164,9 @@ export const PRODUCT_UI_LABELS: Record<
     ctaButton: "12時間以内に無料見積り",
     viewAllProducts: "11つのレジン製品ラインを見る",
     cardCta: "仕様・MOQを見る →",
+    casesTitle: "当社工場製の実物ジオラマ",
+    casesSubtitle: "下の各作品は完全なジオラマ — 単体フィギュアではなく、丸ごとのミニチュアシーンです。",
+    caseBadge: "実物ジオラマ",
   },
   ko: {
     breadcrumbHome: "홈",
@@ -167,6 +186,9 @@ export const PRODUCT_UI_LABELS: Record<
     ctaButton: "12시간 내 무료 견적 받기",
     viewAllProducts: "11개 레진 제품 라인 전체 보기",
     cardCta: "사양 및 MOQ 보기 →",
+    casesTitle: "당사 공장에서 제작한 실제 디오라마",
+    casesSubtitle: "아래 모든 작품은 완전한 디오라마 — 단일 피규어가 아닌 통째의 미니어처 씬입니다.",
+    caseBadge: "실제 디오라마",
   },
   ar: {
     breadcrumbHome: "الرئيسية",
@@ -186,6 +208,9 @@ export const PRODUCT_UI_LABELS: Record<
     ctaButton: "احصل على عرض سعر خلال 12 ساعة",
     viewAllProducts: "استكشف جميع خطوط منتجات الراتنج الأحد عشر",
     cardCta: "عرض المواصفات و MOQ ←",
+    casesTitle: "ديوراما حقيقية من مصنعنا",
+    casesSubtitle: "كل قطعة أدناه ديوراما كاملة — مشهد مصغّر متكامل، وليس مجرد شكل واحد.",
+    caseBadge: "ديوراما حقيقية",
   },
 };
 
@@ -1314,13 +1339,38 @@ export const PRODUCT_PAGES: ProductPageSpec[] = [
     slug: "custom-resin-dioramas",
     categoryIndex: 10,
     image: "/custom-resin-diorama-chinese-shopfront.jpg",
-    secondImage: "/custom-resin-diorama-car-dashboard-scene.jpg",
     moq: "100 pcs",
     sizeRange: "10–60 cm scene / multi-piece",
     material: "Polyresin / PU / Epoxy (clear water & transparent parts) + Wood, Foam & Acrylic",
     sampleLeadTime: "15 business days",
     productionLeadTime: "~20 days",
     certifications: "Hand-Painted Detail / ISTA Drop-Tested Packing / EN71 Available",
+    caseImages: [
+      {
+        src: "/custom-resin-diorama-case-dashboard-scene.jpg",
+        caption: {
+          en: "A complete resin diorama — hand-sculpted garden scene with couple, deer and stream, photographed on a real car dashboard to show true display scale.",
+          de: "Ein komplettes Harz-Diorama — handgeformte Gartenszene mit Paar, Hirsch und Bach, fotografiert auf einem echten Auto-Armaturenbrett.",
+          fr: "Un diorama en résine complet — scène de jardin sculptée à la main avec couple, cerf et ruisseau, photographié sur un vrai tableau de bord.",
+          es: "Un diorama de resina completo — escena de jardín esculpida a mano con pareja, ciervo y arroyo, fotografiado sobre un salpicadero real.",
+          ja: "完全なレジンジオラマ — カップル・鹿・小川を手彫りした庭園シーン。実際の車のダッシュボード上で撮影し、実寸感を示しています。",
+          ko: "완전한 레진 디오라마 — 커플·사슴·시냇물을 수제 조형한 정원 씬. 실제 차량 대시보드 위에서 촬영해 실물 크기감을 보여줍니다.",
+          ar: "ديوراما راتنج كاملة — مشهد حديقة منحوت يدويًا مع زوجين وغزال وجدول، مصوَّر على لوحة قيادة حقيقية لإظهار حجم العرض الفعلي.",
+        },
+      },
+      {
+        src: "/custom-resin-diorama-case-chinese-stage.jpg",
+        caption: {
+          en: "A full architectural diorama — five hand-painted resin figurines on a stage with lattice windows and gold calligraphy pillars, cast and painted in-house.",
+          de: "Ein vollständiges Architektur-Diorama — fünf handbemalte Harzfiguren auf einer Bühne mit Gitterfenstern und goldenen Kalligraphie-Säulen.",
+          fr: "Un diorama architectural complet — cinq figurines en résine peintes à la main sur une scène à fenêtres treillis et piliers de calligraphie dorée.",
+          es: "Un diorama arquitectónico completo — cinco figuras de resina pintadas a mano en un escenario con ventanas de celosía y pilares de caligrafía dorada.",
+          ja: "完全な建築ジオラマ — 格子窓と金色の書道柱を備えた舞台に、手塗りレジンフィギュア5体。すべて自社工場で鋳造・彩色。",
+          ko: "완전한 건축 디오라마 — 격자창과 금색 서예 기둥이 있는 무대 위 핸드페인팅 레진 피규어 5체. 전부 자사 공장에서 주조·도색.",
+          ar: "ديوراما معمارية كاملة — خمسة أشكال راتنج مدهونة يدويًا على مسرح بنوافذ مشبكة وأعمدة خط ذهبية، مصبوبة ومدهونة داخليًا.",
+        },
+      },
+    ],
     seoTitle: {
       en: "Low MOQ Resin Dioramas Production | Custom Diorama Manufacturer",
       de: "Resin-Dioramen-Produktion mit niedrigem MOQ | Diorama-Hersteller",
