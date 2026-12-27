@@ -1313,7 +1313,7 @@ export const PRODUCT_PAGES: ProductPageSpec[] = [
   {
     slug: "custom-resin-dioramas",
     categoryIndex: 10,
-    image: "/custom-resin-diorama-garden-scene.jpg",
+    image: "/custom-resin-diorama-chinese-shopfront.jpg",
     secondImage: "/custom-resin-diorama-car-dashboard-scene.jpg",
     moq: "100 pcs",
     sizeRange: "10–60 cm scene / multi-piece",
