@@ -28,6 +28,7 @@ export const PRODUCT_PAGE_SLUGS = [
   "blind-box-series",
   "custom-resin-keychains",
   "custom-resin-statues",
+  "custom-resin-dioramas",
 ] as const;
 
 export const PRODUCT_UI_LABELS: Record<
@@ -68,7 +69,7 @@ export const PRODUCT_UI_LABELS: Record<
     ctaTitle: "Ready to Manufacture Your Custom Resin Project?",
     ctaSubtitle: "Send your sketch, 3D file, or concept — our engineers reply with a free quote within 12 hours.",
     ctaButton: "Get Free 12-Hour Quote",
-    viewAllProducts: "Explore All 10 Resin Product Lines",
+    viewAllProducts: "Explore All 11 Resin Product Lines",
     cardCta: "View Specs & MOQ →",
   },
   de: {
@@ -87,7 +88,7 @@ export const PRODUCT_UI_LABELS: Record<
     ctaTitle: "Bereit für Ihr individuelles Kunstharz-Projekt?",
     ctaSubtitle: "Senden Sie Skizze oder 3D-Datei — wir antworten innerhalb von 12 Stunden mit einem kostenlosen Angebot.",
     ctaButton: "Kostenloses 12h-Angebot anfordern",
-    viewAllProducts: "Alle 10 Kunstharz-Produktlinien ansehen",
+    viewAllProducts: "Alle 11 Kunstharz-Produktlinien ansehen",
     cardCta: "Details & MOQ ansehen →",
   },
   fr: {
@@ -106,7 +107,7 @@ export const PRODUCT_UI_LABELS: Record<
     ctaTitle: "Prêt à lancer votre figurine en résine sur mesure ?",
     ctaSubtitle: "Envoyez votre croquis ou fichier 3D — devis gratuit sous 12 heures.",
     ctaButton: "Obtenir un devis sous 12h",
-    viewAllProducts: "Voir nos 10 gammes en résine",
+    viewAllProducts: "Voir nos 11 gammes en résine",
     cardCta: "Voir les détails & MOQ →",
   },
   es: {
@@ -125,7 +126,7 @@ export const PRODUCT_UI_LABELS: Record<
     ctaTitle: "¿Listo para fabricar sus figuras de resina personalizadas?",
     ctaSubtitle: "Envíe su boceto o archivo 3D y reciba cotización gratuita en 12 horas.",
     ctaButton: "Solicitar cotización en 12h",
-    viewAllProducts: "Explorar las 10 líneas de resina",
+    viewAllProducts: "Explorar las 11 líneas de resina",
     cardCta: "Ver detalles y MOQ →",
   },
   ja: {
@@ -144,7 +145,7 @@ export const PRODUCT_UI_LABELS: Record<
     ctaTitle: "オリジナルレジン製品の製作をご検討中ですか？",
     ctaSubtitle: "デザイン画や3Dデータをお送りください。12時間以内に無料でお見積りいたします。",
     ctaButton: "12時間以内に無料見積り",
-    viewAllProducts: "10つのレジン製品ラインを見る",
+    viewAllProducts: "11つのレジン製品ラインを見る",
     cardCta: "仕様・MOQを見る →",
   },
   ko: {
@@ -163,7 +164,7 @@ export const PRODUCT_UI_LABELS: Record<
     ctaTitle: "맞춤형 레진 피규어 제작을 시작하시겠습니까?",
     ctaSubtitle: "디자인 스케치나 3D 파일을 보내주시면 12시간 이내에 무료 견적을 회신합니다.",
     ctaButton: "12시간 내 무료 견적 받기",
-    viewAllProducts: "10개 레진 제품 라인 전체 보기",
+    viewAllProducts: "11개 레진 제품 라인 전체 보기",
     cardCta: "사양 및 MOQ 보기 →",
   },
   ar: {
@@ -182,7 +183,7 @@ export const PRODUCT_UI_LABELS: Record<
     ctaTitle: "هل أنت مستعد لتصنيع مجسمات الراتنج المخصصة؟",
     ctaSubtitle: "أرسل تصميمك أو ملف 3D وسنرد عليك بعرض سعر مجاني خلال 12 ساعة.",
     ctaButton: "احصل على عرض سعر خلال 12 ساعة",
-    viewAllProducts: "استكشف جميع خطوط منتجات الراتنج العشرة",
+    viewAllProducts: "استكشف جميع خطوط منتجات الراتنج الأحد عشر",
     cardCta: "عرض المواصفات و MOQ ←",
   },
 };
@@ -1305,6 +1306,167 @@ export const PRODUCT_PAGES: ProductPageSpec[] = [
       ar: [
         { q: "ما أحجام التماثيل التي يمكنكم تصنيعها؟", a: "نصنع تماثيل عرض متوسطة من 8 إلى 45 سم من البولستون أو راتنج PU. وللقطع الخارجية الكبيرة التي تتجاوز مترًا نستخدم الراتنج المقوى بالألياف الزجاجية (FRP) مع طلاء حماية من الأشعة فوق البنفسجية." },
         { q: "لماذا نختار الراتنج بدلاً من السيراميك أو البرونز؟", a: "يمنح الراتنج المظهر الفاخر للحجر أو البرونز بجزء بسيط من تكلفة القوالب، مع حد أدنى من 100 قطعة ودون قيود الأفران." },
+      ],
+    },
+  },
+  {
+    slug: "custom-resin-dioramas",
+    categoryIndex: 10,
+    image: "/custom-resin-diorama-garden-scene.jpg",
+    moq: "100 pcs",
+    sizeRange: "10–60 cm scene / multi-piece",
+    material: "Polyresin / PU Resin + Wood, Foam & Acrylic",
+    sampleLeadTime: "15 business days",
+    productionLeadTime: "~20 days",
+    certifications: "Hand-Painted Detail / ISTA Drop-Tested Packing / EN71 Available",
+    seoTitle: {
+      en: "Low MOQ Resin Dioramas Production | Custom Diorama Manufacturer",
+      de: "Resin-Dioramen-Produktion mit niedrigem MOQ | Diorama-Hersteller",
+      fr: "Production de dioramas en résine à faible MOQ | Fabricant de dioramas",
+      es: "Producción de dioramas de resina con MOQ bajo | Fabricante de dioramas",
+      ja: "低MOQレジンジオラマ生産｜カスタムジオラマOEM工場",
+      ko: "낮은 MOQ 레진 디오라마 생산 | 맞춤 디오라마 제조 공장",
+      ar: "إنتاج ديوراما الراتنج بحد أدنى منخفض | مصنع ديوراما حسب الطلب",
+    },
+    seoDesc: {
+      en: "Custom resin dioramas sculpted, cast and hand-painted from your design. Low MOQ 100, 15-day sampling, full-scene fabrication for model-train brands, museums and collector series.",
+      de: "Kundenspezifische Harz-Dioramen nach Ihrem Design — skulptiert, gegossen und handbemalt. MOQ ab 100 Stück, Muster in 15 Tagen.",
+      fr: "Dioramas en résine sur mesure, sculptés, moulés et peints à la main d'après votre design. MOQ 100, échantillons sous 15 jours.",
+      es: "Dioramas de resina personalizados, esculpidos, fundidos y pintados a mano según tu diseño. MOQ 100, muestras en 15 días.",
+      ja: "お客様のデザインから造形・鋳造・手塗りまで一貫対応するカスタムレジンジオラマ。MOQ 100個、サンプル15営業日。",
+      ko: "디자인부터 조형·주조·핸드페인팅까지 원스톱 맞춤 레진 디오라마. MOQ 100개, 샘플 15영업일.",
+      ar: "ديوراما راتنج مخصصة من تصميمك — نحت وصب ودهان يدوي. حد أدنى 100 قطعة وعينات خلال 15 يومًا.",
+    },
+    highlights: {
+      en: [
+        "Low-MOQ scene production from 100 pcs — silicone molds avoid expensive steel tooling",
+        "Full-scene fabrication: resin figures, sculpted terrain bases, wood/foam structures, optional LED lighting",
+        "Master hand-painting for grass, water effects, weathering and fine character detail",
+        "Foam-compartment export packaging, drop-tested for fragile multi-piece scenes",
+      ],
+      de: [
+        "Szenenproduktion ab 100 Stück — Silikonformen statt teurer Stahlwerkzeuge",
+        "Komplette Szenen: Harzfiguren, Geländesockel, Holz-/Schaumarchitektur, optionale LED-Beleuchtung",
+        "Meisterhafte Handbemalung für Gras, Wasser, Verwitterung und feine Details",
+        "Schaumstoff-Fächerverpackung, fallgetestet für fragile mehrteilige Szenen",
+      ],
+      fr: [
+        "Production de scènes à partir de 100 pièces — moules silicone sans outillage acier coûteux",
+        "Scènes complètes : figurines résine, socles de terrain sculptés, structures bois/mousse, LED en option",
+        "Peinture à la main experte : herbe, effets d'eau, patine et détails fins",
+        "Emballage export à compartiments mousse, testé aux chutes pour scènes fragiles",
+      ],
+      es: [
+        "Producción de escenas desde 100 piezas — moldes de silicona sin costosos utillajes de acero",
+        "Escenas completas: figuras de resina, bases de terreno, estructuras de madera/espuma y LED opcionales",
+        "Pintado a mano experto: hierba, efectos de agua, desgaste y detalles finos",
+        "Embalaje de exportación con compartimentos de espuma, probado contra caídas",
+      ],
+      ja: [
+        "100個からの少量シーン生産 — 高価な鋼金型不要のシリコーン型を採用",
+        "フルシーン製作：レジンフィギュア＋地形ベース＋木製/発泡造形、LED照明も対応",
+        "草原・水面表現・ウェザリングまで熟練職人による手塗り",
+        "壊れやすい複数パーツに最適な落下試験済み発泡梱包",
+      ],
+      ko: [
+        "100개부터 소량 씬 생산 — 고가 스틸 금형 없이 실리콘 몰드 사용",
+        "풀 씬 제작: 레진 피규어 + 지형 베이스 + 목재/폼 구조물, LED 조명 옵션",
+        "잔디·수면 표현·웨더링까지 숙련 장인의 핸드페인팅",
+        "파손 방지 폼 컴파트먼트 수출 포장, 낙하 테스트 완료",
+      ],
+      ar: [
+        "إنتاج مشاهد من 100 قطعة — قوالب سيليكون بدلًا من قوالب الفولاذ المكلفة",
+        "مشاهد كاملة: أشكال راتنج وقواعد تضاريس وهياكل خشب/فوم وإضاءة LED اختيارية",
+        "دهان يدوي احترافي للعشب وتأثيرات الماء والتفاصيل الدقيقة",
+        "تغليف تصدير بحجرات فوم مجرّب ضد السقوط للمشاهد الهشة",
+      ],
+    },
+    useCases: {
+      en: [
+        "Model-train & scale-model brands (1:64 to 1:16 scenes)",
+        "Museum, exhibition and historical recreations",
+        "Retail window scenes & brand story displays",
+        "Collector series: limited-edition themed scene sets",
+      ],
+      de: [
+        "Modellbahn- & Modellbaumarken (Szenen 1:64 bis 1:16)",
+        "Museums-, Ausstellungs- und historische Nachbildungen",
+        "Schaufenster-Szenen & Marken-Story-Displays",
+        "Sammelserien: limitierte Themenszenen-Sets",
+      ],
+      fr: [
+        "Marques de modélisme ferroviaire (scènes 1:64 à 1:16)",
+        "Reconstitutions muséales, expositions et historiques",
+        "Scènes de vitrine & décors de marque",
+        "Séries collector : sets de scènes thématiques en édition limitée",
+      ],
+      es: [
+        "Marcas de maquetas y modelismo (escenas 1:64 a 1:16)",
+        "Recreaciones históricas, museos y exposiciones",
+        "Escaparates y escenografías de marca",
+        "Series de colección: sets temáticos de edición limitada",
+      ],
+      ja: [
+        "鉄道模型・スケールモデルブランド（1:64〜1:16シーン）",
+        "博物館・展示会・史実再現シーン",
+        "店頭ウィンドウ・ブランドストーリーディスプレイ",
+        "限定テーマシーンセットのコレクターシリーズ",
+      ],
+      ko: [
+        "철도모형·스케일모델 브랜드(1:64~1:16 씬)",
+        "박물관·전시회·역사 재현 디오라마",
+        "매장 쇼윈도 및 브랜드 스토리 디스플레이",
+        "한정판 테마 씬 세트 컬렉터 시리즈",
+      ],
+      ar: [
+        "علامات القطارات المصغرة والنماذج (مشاهد 1:64 إلى 1:16)",
+        "المتاحف والمعارض وإعادة التمثيل التاريخي",
+        "واجهات المتاجر وعروض قصص العلامات التجارية",
+        "سلاسل المقتنين: مجموعات مشاهد موضوعية بإصدار محدود",
+      ],
+    },
+    faqs: {
+      en: [
+        { q: "What is the MOQ for resin diorama production?", a: "Our low MOQ starts at 100 pieces per scene design. Silicone molds avoid expensive steel tooling, so small-batch and trial orders are practical — approve a sample first, then scale up." },
+        { q: "How long does diorama production take?", a: "Samples in 15 business days; mass production takes around 20 days after sample approval, depending on scene complexity and order quantity." },
+        { q: "Can you build the entire scene — figures, base and structures?", a: "Yes. We fabricate complete mixed-media scenes: hand-painted resin figures, sculpted terrain bases, wood/foam architecture and optional acrylic dust covers or LED lighting." },
+        { q: "How do you pack fragile multi-piece dioramas for export?", a: "Each piece sits in a fitted foam compartment, packed in drop-tested reinforced cartons with corner protection. We ship DDP worldwide with freight-forwarder support." },
+      ],
+      de: [
+        { q: "Wie hoch ist die Mindestbestellmenge für Dioramen?", a: "Unsere niedrige MOQ beginnt bei 100 Stück pro Szenendesign. Silikonformen vermeiden teure Stahlwerkzeuge — Muster zuerst freigeben, dann skalieren." },
+        { q: "Wie lange dauert die Diorama-Produktion?", a: "Muster in 15 Werktagen; Serienproduktion rund 20 Tage nach Musterfreigabe, je nach Komplexität und Menge." },
+        { q: "Bauen Sie die komplette Szene — Figuren, Sockel, Strukturen?", a: "Ja. Wir fertigen komplette Mixed-Media-Szenen: handbemalte Harzfiguren, Geländesockel, Holz-/Schaumarchitektur sowie optionale Acryl-Staubschutzhauben oder LED-Beleuchtung." },
+        { q: "Wie verpacken Sie fragile mehrteilige Dioramen für den Export?", a: "Jedes Teil liegt in einer passgenauen Schaumstoff-Kammer, verpackt in fallgetesteten verstärkten Kartons mit Eckenschutz. Versand weltweit per DDP." },
+      ],
+      fr: [
+        { q: "Quel est le MOQ pour la production de dioramas ?", a: "Notre MOQ commence à 100 pièces par design de scène. Les moules silicone évitent l'outillage acier coûteux — validez un échantillon, puis augmentez les volumes." },
+        { q: "Combien de temps prend la production d'un diorama ?", a: "Échantillons sous 15 jours ouvrés ; production en série environ 20 jours après validation de l'échantillon." },
+        { q: "Pouvez-vous fabriquer la scène complète — figurines, socle, structures ?", a: "Oui. Nous fabriquons des scènes complètes en techniques mixtes : figurines résine peintes à la main, socles de terrain sculptés, architecture bois/mousse, et en option cloches acrylique ou éclairage LED." },
+        { q: "Comment emballez-vous les dioramas fragiles pour l'export ?", a: "Chaque pièce est logée dans un compartiment mousse ajusté, dans des cartons renforcés testés aux chutes avec protection d'angles. Expédition DDP mondiale." },
+      ],
+      es: [
+        { q: "¿Cuál es el MOQ para la producción de dioramas?", a: "Nuestro MOQ bajo comienza en 100 piezas por diseño de escena. Los moldes de silicona evitan costosos utillajes de acero — apruebe una muestra y luego escale." },
+        { q: "¿Cuánto tarda la producción de un diorama?", a: "Muestras en 15 días hábiles; producción en serie unos 20 días tras la aprobación de la muestra." },
+        { q: "¿Pueden fabricar la escena completa — figuras, base y estructuras?", a: "Sí. Fabricamos escenas completas en técnica mixta: figuras de resina pintadas a mano, bases de terreno, arquitectura en madera/espuma y, opcionalmente, cubiertas acrílicas o iluminación LED." },
+        { q: "¿Cómo embalan los dioramas frágiles de varias piezas para exportar?", a: "Cada pieza va en un compartimento de espuma ajustado, en cajas reforzadas con prueba de caída y protección de esquinas. Envío DDP a todo el mundo." },
+      ],
+      ja: [
+        { q: "ジオラマ生産のMOQは？", a: "低MOQはシーン1デザインあたり100個から。シリコーン型のため高価な鋼金型が不要で、少量・試作発注が現実的です。まずサンプルを承認してから拡大できます。" },
+        { q: "ジオラマ生産の納期は？", a: "サンプル15営業日。量産はサンプル承認後、シーンの複雑さと数量により約20日です。" },
+        { q: "フィギュア・ベース・構造物まで一式製作できますか？", a: "はい。手塗りレジンフィギュア、地形ベース、木製/発泡建築、オプションでアクリル防塵カバーやLED照明まで、ミクストメディアのフルシーンを一貫製作します。" },
+        { q: "壊れやすい複数パーツのジオラマはどう梱包しますか？", a: "各パーツを専用フォーム区画に収め、落下試験済みの補強カートン＋コーナー保護で梱包。DDPで全世界へ発送します。" },
+      ],
+      ko: [
+        { q: "디오라마 생산 MOQ는 얼마인가요?", a: "낮은 MOQ는 씬 디자인당 100개부터입니다. 실리콘 몰드를 사용해 고가의 스틸 금형이 필요 없어 소량·시험 주문이 현실적입니다. 샘플 승인 후 물량을 늘릴 수 있습니다." },
+        { q: "디오라마 생산 기간은 얼마나 걸리나요?", a: "샘플 15영업일, 양산은 샘플 승인 후 씬 복잡도와 수량에 따라 약 20일입니다." },
+        { q: "피규어·베이스·구조물까지 전체 제작이 가능한가요?", a: "네. 핸드페인팅 레진 피규어, 지형 베이스, 목재/폼 건축물, 옵션으로 아크릴 방진 커버나 LED 조명까지 믹스미디어 풀 씬을 원스톱 제작합니다." },
+        { q: "파손되기 쉬운 멀티파츠 디오라마는 어떻게 포장하나요?", a: "각 부품을 맞춤 폼 컴파트먼트에 넣고 낙하 테스트를 통과한 보강 박스와 모서리 보호재로 포장합니다. DDP로 전 세계 배송합니다." },
+      ],
+      ar: [
+        { q: "ما هو الحد الأدنى لطلب إنتاج الديوراما؟", a: "يبدأ الحد الأدنى المنخفض من 100 قطعة لكل تصميم مشهد. قوالب السيليكون تتجنب قوالب الفولاذ المكلفة، لذا الطلبات الصغيرة والتجريبية عملية — اعتمد عينة أولًا ثم زد الكمية." },
+        { q: "كم تستغرق مدة إنتاج الديوراما؟", a: "العينات خلال 15 يوم عمل؛ والإنتاج بالجملة نحو 20 يومًا بعد اعتماد العينة، حسب تعقيد المشهد والكمية." },
+        { q: "هل يمكنكم بناء المشهد الكامل — الأشكال والقاعدة والهياكل؟", a: "نعم. نصنع مشاهد كاملة بتقنيات مختلطة: أشكال راتنج مدهونة يدويًا، قواعد تضاريس منحوتة، عمارة خشب/فوم، واختياريًا أغطية أكريليك أو إضاءة LED." },
+        { q: "كيف تغلفون الديوراما الهشة متعددة القطع للتصدير؟", a: "توضع كل قطعة في حجرة فوم مخصصة داخل كراتين مقوّاة مجرّبة ضد السقوط مع حماية الزوايا. نشحن DDP إلى جميع أنحاء العالم." },
       ],
     },
   },
