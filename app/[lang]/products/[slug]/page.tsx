@@ -161,7 +161,7 @@ export default async function ProductDetailPage({ params }: Props) {
               </div>
             </div>
 
-            <div className="lg:col-span-5">
+            <div className="lg:col-span-5 flex flex-col gap-4">
               <div className="relative w-full aspect-square rounded-2xl overflow-hidden shadow-md border border-slate-200 bg-white">
                 <Image
                   src={page.image}
@@ -172,6 +172,17 @@ export default async function ProductDetailPage({ params }: Props) {
                   className="object-cover"
                 />
               </div>
+              {page.secondImage && (
+                <div className="relative w-full aspect-square rounded-2xl overflow-hidden shadow-md border border-slate-200 bg-white">
+                  <Image
+                    src={page.secondImage}
+                    alt={`${cat.title} — scene 2`}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 40vw"
+                    className="object-cover"
+                  />
+                </div>
+              )}
             </div>
           </div>
         </div>

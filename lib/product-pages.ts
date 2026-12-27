@@ -4,6 +4,7 @@ export type ProductPageSpec = {
   slug: string;
   categoryIndex: number; // matches dict.productCategories.categories[i]
   image: string;
+  secondImage?: string; // optional second hero image (multi-scene lines)
   moq: string;
   sizeRange: string;
   material: string;
@@ -1313,6 +1314,7 @@ export const PRODUCT_PAGES: ProductPageSpec[] = [
     slug: "custom-resin-dioramas",
     categoryIndex: 10,
     image: "/custom-resin-diorama-garden-scene.jpg",
+    secondImage: "/custom-resin-diorama-car-dashboard-scene.jpg",
     moq: "100 pcs",
     sizeRange: "10–60 cm scene / multi-piece",
     material: "Polyresin / PU / Epoxy (clear water & transparent parts) + Wood, Foam & Acrylic",
