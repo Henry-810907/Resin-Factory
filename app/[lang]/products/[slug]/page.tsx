@@ -221,42 +221,6 @@ export default async function ProductDetailPage({ params }: Props) {
           </div>
         </div>
       </section>
-
-      {/* Highlights & Use Cases */}
-      <section className="bg-slate-50 py-10 md:py-14 border-y border-slate-200">
-        <div className="max-w-7xl mx-auto px-5 sm:px-6 grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div className="bg-white rounded-xl border border-slate-200 p-6 md:p-8">
-            <h2 className="text-xl sm:text-2xl font-bold text-brand-dark mb-5">
-              {ui.highlightsTitle}
-            </h2>
-            <ul className="space-y-3">
-              {highlights.map((h, i) => (
-                <li key={i} className="flex items-start gap-3 text-slate-700 text-sm sm:text-base">
-                  <CheckCircle2 className="w-5 h-5 text-brand-orange flex-shrink-0 mt-0.5" />
-                  <span>{h}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="bg-white rounded-xl border border-slate-200 p-6 md:p-8">
-            <h2 className="text-xl sm:text-2xl font-bold text-brand-dark mb-5">
-              {ui.useCasesTitle}
-            </h2>
-            <ul className="space-y-3">
-              {useCases.map((u, i) => (
-                <li key={i} className="flex items-start gap-3 text-slate-700 text-sm sm:text-base">
-                  <span className="w-6 h-6 rounded-full bg-brand-orange/10 text-brand-orange font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">
-                    {i + 1}
-                  </span>
-                  <span>{u}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
       {/* Real Case Gallery (multi-scene lines only) */}
       {page.caseImages && page.caseImages.length > 0 && (
         <section className="bg-white py-10 md:py-14 border-t border-slate-200">
@@ -295,6 +259,43 @@ export default async function ProductDetailPage({ params }: Props) {
           </div>
         </section>
       )}
+
+      {/* Highlights & Use Cases */}
+      <section className="bg-slate-50 py-10 md:py-14 border-y border-slate-200">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="bg-white rounded-xl border border-slate-200 p-6 md:p-8">
+            <h2 className="text-xl sm:text-2xl font-bold text-brand-dark mb-5">
+              {ui.highlightsTitle}
+            </h2>
+            <ul className="space-y-3">
+              {highlights.map((h, i) => (
+                <li key={i} className="flex items-start gap-3 text-slate-700 text-sm sm:text-base">
+                  <CheckCircle2 className="w-5 h-5 text-brand-orange flex-shrink-0 mt-0.5" />
+                  <span>{h}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="bg-white rounded-xl border border-slate-200 p-6 md:p-8">
+            <h2 className="text-xl sm:text-2xl font-bold text-brand-dark mb-5">
+              {ui.useCasesTitle}
+            </h2>
+            <ul className="space-y-3">
+              {useCases.map((u, i) => (
+                <li key={i} className="flex items-start gap-3 text-slate-700 text-sm sm:text-base">
+                  <span className="w-6 h-6 rounded-full bg-brand-orange/10 text-brand-orange font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">
+                    {i + 1}
+                  </span>
+                  <span>{u}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+
 
       {/* Transparent Pricing Guide */}
       <PricingGuide dict={dict.pricingGuide} lang={lang} />
