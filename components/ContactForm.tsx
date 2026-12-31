@@ -179,6 +179,12 @@ export default function ContactForm({ dict, lang }: Props) {
         </button>
       </div>
 
+      <p className="text-xs text-slate-500 flex flex-wrap items-center gap-x-4 gap-y-1 pt-1">
+        <span>✓ Direct factory reply within 12 hours</span>
+        <span>✓ Free bilingual NNN &amp; 100% client mold ownership</span>
+        <span>✓ Drop-tested foam packaging &amp; pre-shipment QC photos</span>
+      </p>
+
       {/* 已选文件列表 */}
       {selectedFiles.length > 0 && (
         <div className="space-y-2">

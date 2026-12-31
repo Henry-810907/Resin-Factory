@@ -80,6 +80,8 @@ export default async function ProductDetailPage({ params }: Props) {
   const highlights = page.highlights[lang];
   const useCases = page.useCases[lang];
   const faqs = page.faqs[lang];
+  const geoInsights = lang === "en" && page.geoInsights ? page.geoInsights : [];
+  const allFaqSchemaItems = [...faqs, ...geoInsights];
   const siblings = PRODUCT_PAGES.filter((p) => p.slug !== page.slug).slice(0, 4);
 
   const productJsonLd = {
@@ -111,7 +113,7 @@ export default async function ProductDetailPage({ params }: Props) {
           { name: cat.title, url: `/${lang}/products/${page.slug}` },
         ]}
       />
-      <FaqJsonLd items={faqs} />
+      <FaqJsonLd items={allFaqSchemaItems} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
@@ -221,6 +223,44 @@ export default async function ProductDetailPage({ params }: Props) {
           </div>
         </div>
       </section>
+
+      {/* GEO 问句式金句直答带（英文页高频工程/采购硬数字直答，同步进入 FAQPage JSON-LD） */}
+      {geoInsights.length > 0 && (
+        <section className="bg-slate-50 py-10 md:py-12 border-t border-slate-200">
+          <div className="max-w-7xl mx-auto px-5 sm:px-6">
+            <p className="text-xs uppercase tracking-[0.2em] text-brand-orange font-bold mb-2">
+              Factory Engineering Notes
+            </p>
+            <h2 className="text-2xl sm:text-3xl font-bold text-brand-dark mb-6">
+              Key Production Questions Buyers Ask Before Sampling
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              {geoInsights.map((card, i) => (
+                <div
+                  key={i}
+                  className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between"
+                >
+                  <div>
+                    <h3 className="text-base font-bold text-brand-dark mb-2.5 leading-snug">
+                      {card.q}
+                    </h3>
+                    <p className="text-sm text-slate-600 leading-relaxed">{card.a}</p>
+                  </div>
+                  <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold">
+                    <Link href={`/${lang}`} className="text-slate-600 hover:text-brand-orange transition">
+                      Custom resin figurines manufacturer →
+                    </Link>
+                    <Link href={`/${lang}/contact`} className="text-brand-orange hover:underline">
+                      Ask engineer
+                    </Link>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* Real Case Gallery (multi-scene lines only) */}
       {page.caseImages && page.caseImages.length > 0 && (
         <section className="bg-white py-10 md:py-14 border-t border-slate-200">

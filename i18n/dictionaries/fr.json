@@ -4,8 +4,8 @@
     "tagline": "Fabricant de figurines en résine sur mesure pour marques, IP & designers | MOQ 100",
     "defaultDescription": "Fabricant B2B de figurines en résine personnalisées à Shenzhen. Sculpture, moulage, coulée et peinture à la main sous un même toit. MOQ faible à partir de 100 unités, sculpture 3D gratuite, certifié CE/EN71/ASTM, livraison mondiale.",
     "products": {
-      "title": "Produits en résine sur mesure — Statues, Designer Toys, Blind Box",
-      "description": "Figurines mascottes, designer toys, statues, kits GK, séries blind box, bobbleheads, porte-clés en résine, dioramas et productions en gros. Fabrication de résine sur mesure pour marques et IP — sculptés, coulés et peints à la main dans notre usine de Shenzhen."
+      "title": "12 gammes de figurines en résine & polyrésine sur mesure | MOQ 100",
+      "description": "12 lignes sur mesure fabriquées dans notre usine de Shenzhen : figurines IP, statues polystone, déco polyrésine, blind box, dioramas et souvenirs. MOQ 100."
     },
     "portfolio": {
       "title": "Portfolio — Études de cas de figurines en résine sur mesure",
@@ -850,6 +850,10 @@
       {
         "title": "Dioramas en résine",
         "desc": "Dioramas en résine sur mesure à faible MOQ — scènes miniatures sculptées, moulées et peintes à la main."
+      },
+      {
+        "title": "Figurines & Statues en Polyrésine",
+        "desc": "Figurines décoratives, articles cadeaux et statues en polyrésine moulées et peintes à la main dans notre usine de Shenzhen (MOQ 100)."
       }
     ]
   },
@@ -1058,8 +1062,8 @@
   },
   "productGuide": {
     "meta": {
-      "title": "Guide des produits — 21 types de produits personnalisés pour votre design/IP",
-      "description": "Guide complet de 21 types de produits : artisanat en résine, impression 3D, porte-clés en PVC, grandes mascottes, épingles en métal, peluches et plus encore. Trouvez le bon type de produit, matériau, MOQ et prix pour votre design. Consultation technique gratuite."
+      "title": "12 gammes de figurines en résine & polyrésine sur mesure | MOQ 100",
+      "description": "12 lignes sur mesure fabriquées dans notre usine de Shenzhen : figurines IP, statues polystone, déco polyrésine, blind box, dioramas et souvenirs. MOQ 100."
     },
     "hero": {
       "title": "Mon design, IP ou mascotte convient-il à la résine ou au polystone?",

@@ -3,6 +3,7 @@ import dynamic from "next/dynamic";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { isLocale, type Locale } from "@/i18n/settings";
 import { notFound } from "next/navigation";
+import { FaqJsonLd } from "@/lib/jsonld";
 
 // ISR: 每 1 小时重新验证
 export const revalidate = 3600;
@@ -46,7 +47,8 @@ export default async function HomePage({ params }: Props) {
       <WhyChooseUs dict={dict.whyChooseUs} />
       <CustomerCases dict={dict.customerCases} />
       <FAQ dict={dict.homepageFaq} />
-        <BlogShowcase dict={dict.blogShowcase} blogDict={dict.blog} lang={lang} />
+      <FaqJsonLd items={dict.homepageFaq.items} />
+      <BlogShowcase dict={dict.blogShowcase} blogDict={dict.blog} lang={lang} />
     </>
   );
 }

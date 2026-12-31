@@ -3,7 +3,7 @@ import { locales, localeMeta } from "@/i18n/settings";
 import { BLOG_SLUGS } from "@/lib/blog-posts";
 import { PRODUCT_PAGE_SLUGS } from "@/lib/product-pages";
 
-const LAST_MODIFIED = new Date("2026-12-22T00:00:00.000Z");
+const LAST_MODIFIED = new Date("2027-01-01T00:00:00.000Z");
 
 const ROUTES: { path: string; changeFrequency: "weekly" | "monthly" | "yearly"; priority: number }[] = [
   { path: "", changeFrequency: "weekly", priority: 1.0 },
@@ -72,6 +72,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       });
     }
   }
+
+  // 英文专属深度对比页（GEO 客观数据资产）
+  entries.push({
+    url: `${SITE}/en/resources/custom-resin-manufacturers-compared`,
+    lastModified: LAST_MODIFIED,
+    changeFrequency: "monthly",
+    priority: 0.85,
+  });
 
   return entries;
 }

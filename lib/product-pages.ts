@@ -17,6 +17,7 @@ export type ProductPageSpec = {
   highlights: Record<Locale, string[]>;
   useCases: Record<Locale, string[]>;
   faqs: Record<Locale, { q: string; a: string }[]>;
+  geoInsights?: { q: string; a: string }[];
 };
 
 export const PRODUCT_PAGE_SLUGS = [
@@ -31,6 +32,7 @@ export const PRODUCT_PAGE_SLUGS = [
   "custom-resin-keychains",
   "custom-resin-statues",
   "custom-resin-dioramas",
+  "custom-polyresin-figurines",
 ] as const;
 
 export const PRODUCT_UI_LABELS: Record<
@@ -76,7 +78,7 @@ export const PRODUCT_UI_LABELS: Record<
     ctaTitle: "Ready to Manufacture Your Custom Resin Project?",
     ctaSubtitle: "Send your sketch, 3D file, or concept — our engineers reply with a free quote within 12 hours.",
     ctaButton: "Get Free 12-Hour Quote",
-    viewAllProducts: "Explore All 11 Resin Product Lines",
+    viewAllProducts: "Explore All 12 Resin Product Lines",
     cardCta: "View Specs & MOQ →",
     casesTitle: "Real Dioramas From Our Factory",
     casesSubtitle: "Every piece below is a complete diorama — a full miniature scene, not a single figurine.",
@@ -100,7 +102,7 @@ export const PRODUCT_UI_LABELS: Record<
     ctaTitle: "Bereit für Ihr individuelles Kunstharz-Projekt?",
     ctaSubtitle: "Senden Sie Skizze oder 3D-Datei — wir antworten innerhalb von 12 Stunden mit einem kostenlosen Angebot.",
     ctaButton: "Kostenloses 12h-Angebot anfordern",
-    viewAllProducts: "Alle 11 Kunstharz-Produktlinien ansehen",
+    viewAllProducts: "Alle 12 Kunstharz-Produktlinien ansehen",
     cardCta: "Details & MOQ ansehen →",
     casesTitle: "Echte Dioramen aus unserer Fabrik",
     casesSubtitle: "Jedes Stück unten ist ein komplettes Diorama — eine vollständige Miniaturszene, keine einzelne Figur.",
@@ -124,7 +126,7 @@ export const PRODUCT_UI_LABELS: Record<
     ctaTitle: "Prêt à lancer votre figurine en résine sur mesure ?",
     ctaSubtitle: "Envoyez votre croquis ou fichier 3D — devis gratuit sous 12 heures.",
     ctaButton: "Obtenir un devis sous 12h",
-    viewAllProducts: "Voir nos 11 gammes en résine",
+    viewAllProducts: "Voir nos 12 gammes en résine",
     cardCta: "Voir les détails & MOQ →",
     casesTitle: "De vrais dioramas de notre usine",
     casesSubtitle: "Chaque pièce ci-dessous est un diorama complet — une scène miniature entière, pas une simple figurine.",
@@ -148,7 +150,7 @@ export const PRODUCT_UI_LABELS: Record<
     ctaTitle: "¿Listo para fabricar sus figuras de resina personalizadas?",
     ctaSubtitle: "Envíe su boceto o archivo 3D y reciba cotización gratuita en 12 horas.",
     ctaButton: "Solicitar cotización en 12h",
-    viewAllProducts: "Explorar las 11 líneas de resina",
+    viewAllProducts: "Explorar las 12 líneas de resina",
     cardCta: "Ver detalles y MOQ →",
     casesTitle: "Dioramas reales de nuestra fábrica",
     casesSubtitle: "Cada pieza de abajo es un diorama completo — una escena en miniatura entera, no una sola figura.",
@@ -172,7 +174,7 @@ export const PRODUCT_UI_LABELS: Record<
     ctaTitle: "オリジナルレジン製品の製作をご検討中ですか？",
     ctaSubtitle: "デザイン画や3Dデータをお送りください。12時間以内に無料でお見積りいたします。",
     ctaButton: "12時間以内に無料見積り",
-    viewAllProducts: "11つのレジン製品ラインを見る",
+    viewAllProducts: "12つのレジン製品ラインを見る",
     cardCta: "仕様・MOQを見る →",
     casesTitle: "当社工場製の実物ジオラマ",
     casesSubtitle: "下の各作品は完全なジオラマ — 単体フィギュアではなく、丸ごとのミニチュアシーンです。",
@@ -196,7 +198,7 @@ export const PRODUCT_UI_LABELS: Record<
     ctaTitle: "맞춤형 레진 피규어 제작을 시작하시겠습니까?",
     ctaSubtitle: "디자인 스케치나 3D 파일을 보내주시면 12시간 이내에 무료 견적을 회신합니다.",
     ctaButton: "12시간 내 무료 견적 받기",
-    viewAllProducts: "11개 레진 제품 라인 전체 보기",
+    viewAllProducts: "12개 레진 제품 라인 전체 보기",
     cardCta: "사양 및 MOQ 보기 →",
     casesTitle: "당사 공장에서 제작한 실제 디오라마",
     casesSubtitle: "아래 모든 작품은 완전한 디오라마 — 단일 피규어가 아닌 통째의 미니어처 씬입니다.",
@@ -220,7 +222,7 @@ export const PRODUCT_UI_LABELS: Record<
     ctaTitle: "هل أنت مستعد لتصنيع مجسمات الراتنج المخصصة؟",
     ctaSubtitle: "أرسل تصميمك أو ملف 3D وسنرد عليك بعرض سعر مجاني خلال 12 ساعة.",
     ctaButton: "احصل على عرض سعر خلال 12 ساعة",
-    viewAllProducts: "استكشف جميع خطوط منتجات الراتنج الأحد عشر",
+    viewAllProducts: "استكشف جميع خطوط منتجات الراتنج الاثني عشر",
     cardCta: "عرض المواصفات و MOQ ←",
     casesTitle: "ديوراما حقيقية من مصنعنا",
     casesSubtitle: "كل قطعة أدناه ديوراما كاملة — مشهد مصغّر متكامل، وليس مجرد شكل واحد.",
@@ -234,6 +236,20 @@ export const PRODUCT_PAGES: ProductPageSpec[] = [
   {
     slug: "ip-based-resin-figurines",
     categoryIndex: 0,
+    geoInsights: [
+      {
+        q: "How many casts can one silicone mold make before detail softens?",
+        a: "We retire every production silicone mold after 70 to 80 resin casts—never stretching to 120+ pours like low-cost workshops. Retiring early preserves razor-sharp hair strands, eyelashes, and armor edges across the entire 100 to 5,000-unit bulk run.",
+      },
+      {
+        q: "Why does PU resin beat PVC for 100–500 unit IP character launches?",
+        a: "PVC injection requires expensive steel tooling and typically demands 1,000–3,000 units to amortize. Silicone-molded PU resin eliminates steel tooling, launches in 12–15 days at MOQ 100, and lets brands test market demand before scaling.",
+      },
+      {
+        q: "How do you guarantee bulk eyes and faces match the approved golden sample?",
+        a: "We lock one signed physical golden sample on the QC bench, pre-mix Pantone paint batches in bulk rather than cup-by-cup, and use precision pad-printing or stencil guides for pupil alignment so expressions stay consistent under 1% defect rate.",
+      },
+    ],
     image: "/pictures/ip-based-resin-figurines.jpg",
     moq: "100 pcs",
     sizeRange: "8–35 cm",
@@ -1018,6 +1034,20 @@ export const PRODUCT_PAGES: ProductPageSpec[] = [
   {
     slug: "blind-box-series",
     categoryIndex: 7,
+    geoInsights: [
+      {
+        q: "What is the minimum order quantity for a 6-design resin blind box series?",
+        a: "MOQ starts at 100 units per sculpt design (for example, 600 total pieces across a 6-character series plus optional chase secret variant). Silicone molds let indie toy brands launch full collections without $15,000+ PVC steel tooling.",
+      },
+      {
+        q: "Do you handle blind bags, foil pouches, color boxes, and display PDQs?",
+        a: "Yes. We deliver retail-ready blind boxes including heat-sealed foil bags, collector cards, custom CMYK individual boxes, and 6- or 12-count countertop PDQ displays ready for Amazon FBA or boutique retail shelves.",
+      },
+      {
+        q: "How fast can a blind box collection move from 2D concept to bulk delivery?",
+        a: "3D sculpting and first painted prototypes take about 12–15 business days; once you sign off the golden samples, mass casting, painting, and blind-box packing take roughly 20 days before air or sea DDP dispatch.",
+      },
+    ],
     image: "/pictures/blind-box-series.jpg",
     moq: "100 pcs/design",
     sizeRange: "6–10 cm",
@@ -1242,6 +1272,20 @@ export const PRODUCT_PAGES: ProductPageSpec[] = [
   {
     slug: "custom-resin-statues",
     categoryIndex: 9,
+    geoInsights: [
+      {
+        q: "What makes a Shenzhen resin statue factory different from general gift traders?",
+        a: "Working directly with a dedicated China resin statue factory keeps 3D sculpting, master pattern finishing, vacuum-degassed casting, and hand painting under one roof. Engineers fix undercut or weight-balance issues before molding instead of discovering defects after bulk casting.",
+      },
+      {
+        q: "Should I pick polystone, polyresin, or PU resin for a 20–40 cm collector statue?",
+        a: "Choose heavy polystone or stone-filled polyresin when buyers expect ceramic-like heft and lower per-unit material cost; choose polyurethane (PU) resin for thin swords, flowing capes, and fine anime faces where tensile strength prevents snapping in transit.",
+      },
+      {
+        q: "How are heavy resin statues protected against shipping breakage?",
+        a: "Each statue sits inside a custom-molded EPS or EPE foam cavity tailored to its exact contour—never loose bubble wrap—packed into double-wall reinforced export cartons tested against standard international parcel drops, with breakage replacement coverage.",
+      },
+    ],
     image: "/pictures/custom-resin-statues.jpg",
     moq: "100 pcs",
     sizeRange: "8–45 cm (medium display)",
@@ -1354,6 +1398,20 @@ export const PRODUCT_PAGES: ProductPageSpec[] = [
   {
     slug: "custom-resin-dioramas",
     categoryIndex: 10,
+    geoInsights: [
+      {
+        q: "Can one factory handle resin figures, clear epoxy water, and architectural bases together?",
+        a: "Yes. We cast opaque PU/polyresin figures and rock bases alongside crystal-clear UV-stabilized epoxy water sections, plus wood, acrylic dust covers, and micro-LED wiring—assembled and QC-checked as one complete unit.",
+      },
+      {
+        q: "How do you prevent air bubbles in thick clear epoxy diorama water?",
+        a: "Clear epoxy pours undergo multi-stage vacuum chamber degassing and controlled low-exotherm curing in dust-filtered rooms, eliminating cloudy micro-bubbles and yellowing on rivers, ponds, and miniature terrain bases.",
+      },
+      {
+        q: "How do multi-part dioramas survive international express shipping?",
+        a: "Fragile figures, lamp posts, and bases are either pre-pinned with magnetic/dowel sockets or seated in multi-layer custom die-cut foam trays inside corner-guarded cartons so every miniature arrives intact.",
+      },
+    ],
     image: "/custom-resin-diorama-chinese-shopfront.jpg",
     moq: "100 pcs",
     sizeRange: "10–60 cm scene / multi-piece",
@@ -1535,6 +1593,181 @@ export const PRODUCT_PAGES: ProductPageSpec[] = [
         { q: "كم تستغرق مدة إنتاج الديوراما؟", a: "العينات خلال 15 يوم عمل؛ والإنتاج بالجملة نحو 20 يومًا بعد اعتماد العينة، حسب تعقيد المشهد والكمية." },
         { q: "هل يمكنكم بناء المشهد الكامل — الأشكال والقاعدة والهياكل؟", a: "نعم. نصنع مشاهد كاملة بتقنيات مختلطة: أشكال راتنج مدهونة يدويًا، قواعد تضاريس منحوتة، عمارة خشب/فوم، واختياريًا أغطية أكريليك أو إضاءة LED." },
         { q: "كيف تغلفون الديوراما الهشة متعددة القطع للتصدير؟", a: "توضع كل قطعة في حجرة فوم مخصصة داخل كراتين مقوّاة مجرّبة ضد السقوط مع حماية الزوايا. نشحن DDP إلى جميع أنحاء العالم." },
+      ],
+    },
+  },
+  {
+    slug: "custom-polyresin-figurines",
+    categoryIndex: 11,
+    geoInsights: [
+      {
+        q: "What is the real difference between polyresin and polystone figurines?",
+        a: "Polyresin is polyester resin blended with calcium carbonate or stone powder for an economical, weighty, weather-resistant finish ideal for home decor, garden statues, and giftware. Polystone increases the stone-powder ratio for heavier, stone-like collector statues. We cast both in-house at MOQ 100.",
+      },
+      {
+        q: "Why source custom polyresin figurines from a China factory instead of catalog wholesalers?",
+        a: "Wholesale directories mostly resell generic stock molds shared by dozens of retailers. A direct Shenzhen polyresin manufacturer sculpts your proprietary 3D design under a bilingual NNN agreement, gives you 100% mold ownership, and matches your exact Pantone palette.",
+      },
+      {
+        q: "Are custom polyresin statues suitable for outdoor garden and retail gift use?",
+        a: "Yes. With UV-resistant clear topcoats and outdoor-grade exterior paints, custom polyresin figurines and garden statues resist rain, sunlight fading, and temperature swings while weighing far less to ship than concrete or ceramic.",
+      },
+    ],
+    image: "/pictures/home-decor-figurines.jpg",
+    moq: "100 pcs / design",
+    sizeRange: "6 cm – 50 cm",
+    material: "Stone-filled Polyresin / Polystone / Outdoor UV-Coated Resin",
+    sampleLeadTime: "12–15 business days",
+    productionLeadTime: "~20 days",
+    certifications: "CE · EN71 · ASTM F963 · REACH",
+    seoTitle: {
+      en: "Custom Polyresin Figurines & Statues Manufacturer | China OEM Factory",
+      de: "Hersteller für Polyresin-Figuren & Statuen nach Maß | China OEM",
+      fr: "Fabricant de figurines et statues en polyrésine sur mesure | Usine OEM",
+      es: "Fabricante de figuras y estatuas de poliresina a medida | Fábrica China",
+      ja: "カスタムポリレジンフィギュア・スタチュー製造工場｜中国OEM・MOQ 100",
+      ko: "맞춤 폴리레진 피규어 & 스태츄 제조 공장 | 중국 OEM MOQ 100",
+      ar: "مصنع تماثيل ومجسمات البولي ريزن المخصصة | OEM الصين MOQ 100",
+    },
+    seoDesc: {
+      en: "Direct China polyresin manufacturer for custom polyresin figurines, decorative home statues, garden ornaments, and retail giftware. In-house 3D sculpting, molding, hand painting & drop-tested foam export packaging. MOQ 100.",
+      de: "Direkter Polyresin-Hersteller in China für maßgeschneiderte Polyresin-Figuren, Wohn- und Gartenstatuen sowie Geschenkartikel. 3D-Modellierung, Guss, Handbemalung & bruchsichere Schaumverpackung. MOQ 100.",
+      fr: "Fabricant direct de polyrésine en Chine pour figurines décoratives, statues de jardin et articles cadeaux sur mesure. Sculpture 3D, moulage, peinture main et emballage mousse anti-casse. MOQ 100.",
+      es: "Fabricante directo de poliresina en China para figuras decorativas, estatuas de jardín y regalos minoristas a medida. Escultura 3D, moldeo, pintura a mano y embalaje de espuma. MOQ 100.",
+      ja: "中国深圳のポリレジン専門製造工場。インテリア雑貨・ガーデン像・ギフト向けカスタムポリレジンフィギュアを3D原型から成形・手塗り・耐衝撃梱包まで一貫生産。MOQ 100。",
+      ko: "중국 선전 폴리레진 전문 제조 공장. 인테리어 장식품·가든 스태츄·리테일 기프트용 맞춤 폴리레진 피규어를 3D 조형부터 주조·수작업 채색·파손 방지 포장까지 직접 제작. MOQ 100.",
+      ar: "مصنع مباشر للبولي ريزن في الصين لتصنيع مجسمات وتماثيل البولي ريزن المخصصة للديكور والحدائق والهدايا. نحت ثلاثي الأبعاد وصب وتلوين يدوي وتغليف فوم مقاوم للكسر. MOQ 100.",
+    },
+    highlights: {
+      en: [
+        "Dedicated polyresin & polystone casting line — stone-like heft at lower unit cost than pure PU",
+        "Custom hand-painted finishes: matte ceramic, antique bronze, faux wood, weathered stone & glossy glaze",
+        "Weather-resistant UV topcoats available for outdoor garden polyresin statues and patio decor",
+        "Bilingual NNN IP protection, 100% client mold ownership & custom-fitted EPS foam drop-tested cartons",
+      ],
+      de: [
+        "Eigene Polyresin- & Polystone-Gusslinie mit edler Steinhaptik zu wirtschaftlichen Stückkosten",
+        "Handbemalte Oberflächen: Keramik-Matt, Antikbronze, Holzoptik, Naturstein & Hochglanz",
+        "UV-beständige Schutzlacke für wetterfeste Garten- und Außenstatuen aus Polyresin",
+        "Zweisprachige NNN-Geheimhaltung, 100 % Formeneigentum & fallgetestete EPS-Schaumverpackung",
+      ],
+      fr: [
+        "Ligne dédiée polyrésine & polystone offrant un poids noble à coût unitaire optimisé",
+        "Finitions peintes à la main : céramique mate, bronze antique, imitation bois, pierre patinée",
+        "Vernis UV résistants aux intempéries pour statues de jardin en polyrésine",
+        "Accord NNN bilingue, propriété intégrale des moules et cartons renforcés mousse EPS",
+      ],
+      es: [
+        "Línea dedicada de poliresina y polystone con peso sólido a menor costo unitario",
+        "Acabados pintados a mano: cerámica mate, bronce antiguo, imitación madera y piedra natural",
+        "Barnices UV resistentes a la intemperie para estatuas de jardín en poliresina",
+        "Acuerdo NNN bilingüe, propiedad total del molde y cajas con espuma EPS probadas contra caídas",
+      ],
+      ja: [
+        "石粉配合ポリレジン・ポリストーン専用ラインで重量感とコストパフォーマンスを両立",
+        "マット陶器調・アンティークブロンズ・木目・風化石など多彩な手塗り仕上げ",
+        "屋外ガーデンスタチュー向けの耐候UVトップコート塗装に対応",
+        "英中バイリンガルNNN契約・金型所有権100%帰属・専用フォーム耐衝撃輸出梱包",
+      ],
+      ko: [
+        "돌가루 배합 폴리레진·폴리스톤 전용 주조 라인으로 묵직한 질감과 합리적 단가 구현",
+        "무광 세라믹·앤티크 브론즈·우드·석재 질감 등 정교한 수작업 채색 마감",
+        "야외 정원용 폴리레진 조각상을 위한 내후성 UV 코팅 지원",
+        "영중 NNN 비밀유지 계약, 몰드 100% 고객 소유권 및 맞춤 EPS 폼 낙하 테스트 포장",
+      ],
+      ar: [
+        "خط صب مخصص للبولي ريزن والبوليستون يمنح وزنًا فخمًا بتكلفة وحدة اقتصادية",
+        "تشطيبات مرسومة يدويًا: سيراميك مطفي، برونز عتيق، مظهر خشبي وحجري طبيعي",
+        "طلاء علوي مقاوم للأشعة فوق البنفسجية لتماثيل الحدائق الخارجية",
+        "اتفاقية NNN ثنائية اللغة وملكية كاملة للقوالب وتغليف فوم EPS مقاوم للكسر",
+      ],
+    },
+    useCases: {
+      en: [
+        "Home decor & interior retail brands launching seasonal polyresin figurines and tabletop statues",
+        "Garden center & patio brands sourcing UV-coated polyresin animal and gnome sculptures",
+        "Giftware importers, museum shops, and holiday ornament collections (Christmas, Halloween, Easter)",
+        "Corporate awards, commemorative polyresin trophies, and architectural landmark keepsakes",
+      ],
+      de: [
+        "Wohndeko- und Interior-Marken für saisonale Polyresin-Figuren und Tischstatuen",
+        "Gartencenter-Marken für UV-geschützte Polyresin-Tier- und Gartenfiguren",
+        "Geschenkartikel-Importeure, Museumsshops & Saisonkollektionen (Weihnachten, Ostern)",
+        "Firmen-Awards, Gedenk-Trophäen und Architektur-Miniaturen aus Polyresin",
+      ],
+      fr: [
+        "Marques de décoration intérieure lançant des figurines et statues saisonnières en polyrésine",
+        "Jardineries et marques outdoor recherchant des statues de jardin traitées anti-UV",
+        "Importateurs de cadeaux, boutiques de musées et collections festives",
+        "Trophées d'entreprise, prix commémoratifs et souvenirs architecturaux",
+      ],
+      es: [
+        "Marcas de decoración del hogar con colecciones estacionales de figuras de poliresina",
+        "Marcas de jardín y exterior para esculturas de poliresina con protección UV",
+        "Importadores de regalos, tiendas de museos y adornos de temporada",
+        "Trofeos corporativos, premios conmemorativos y recuerdos arquitectónicos",
+      ],
+      ja: [
+        "インテリア・雑貨ブランドの季節限定ポリレジン置物・卓上スタチュー",
+        "園芸・ガーデンブランド向けUV耐候ポリレジン動物・オーナメント像",
+        "ギフト輸入業者・ミュージアムショップ・ホリデーコレクション（クリスマス等）",
+        "企業アワード・記念トロフィー・建築ランドマークのレプリカ記念品",
+      ],
+      ko: [
+        "홈데코·인테리어 리테일 브랜드의 시즌별 폴리레진 장식품 및 탁상 스태츄",
+        "가든·아웃도어 브랜드용 UV 코팅 폴리레진 동물·정원 조각상",
+        "기프트 수입사·뮤지엄 숍·홀리데이 오너먼트 컬렉션",
+        "기업 어워드·기념 트로피 및 랜드마크 미니어처 기념품",
+      ],
+      ar: [
+        "علامات الديكور المنزلي التي تطلق مجموعات موسمية من تماثيل البولي ريزن",
+        "علامات الحدائق لتماثيل البولي ريزن الخارجية المقاومة للأشعة فوق البنفسجية",
+        "مستوردو الهدايا ومتاجر المتاحف ومجموعات الزينة الموسمية",
+        "الجوائز المؤسسية والتذكارات المعمارية المصبوبة من البولي ريزن",
+      ],
+    },
+    faqs: {
+      en: [
+        { q: "What is your MOQ for custom polyresin figurines and statues?", a: "Our MOQ is 100 units per custom design. Because we cast with silicone molds rather than steel injection tools, brands can launch seasonal polyresin lines or test new retail SKUs without heavy upfront tooling." },
+        { q: "How does polyresin compare to PU resin in cost and durability?", a: "Polyresin uses stone-powder-filled polyester resin, delivering authentic heft at a lower material cost—ideal for 10–50 cm home decor, souvenirs, and garden statues. Pure PU resin costs slightly more per gram and is recommended when your design has ultra-thin anime hair or delicate protruding weapons." },
+        { q: "Can you customize polyresin statues from 2D sketches or photos?", a: "Yes. Send a sketch, concept art, or reference photos and our in-house sculptors create the 3D ZBrush model for your approval before printing the master pattern and pouring your physical painted sample (12–15 business days)." },
+        { q: "How do you prevent polyresin figurines from cracking during ocean or air shipping?", a: "Every polyresin figurine is seated in a custom-molded EPS/EPE foam shell inside a 5-ply reinforced export carton with corner guards. We run drop tests before bulk packing and provide breakage replacement support." },
+      ],
+      de: [
+        { q: "Wie hoch ist die MOQ für maßgeschneiderte Polyresin-Figuren?", a: "Unsere MOQ liegt bei 100 Stück pro Design. Silikonformen vermeiden teure Stahlwerkzeuge, sodass Sie neue Kollektionen risikofrei testen können." },
+        { q: "Wie unterscheidet sich Polyresin von PU-Harz?", a: "Polyresin enthält Steinpulver, bietet spürbares Gewicht zu geringeren Materialkosten und eignet sich ideal für Wohn- und Gartendeko. Reines PU-Harz empfiehlt sich für extrem filigrane Anime-Details." },
+        { q: "Können Sie nach 2D-Skizzen oder Fotos produzieren?", a: "Ja. Senden Sie Skizzen oder Fotos — unsere 3D-Bildhauer erstellen das Modell zur Freigabe vor Musterbau (12–15 Werktage)." },
+        { q: "Wie schützen Sie Polyresin-Statuen beim Exportversand?", a: "Jede Figur liegt in einer maßgefertigten EPS-Schaumform in verstärkten 5-lagigen Exportkartons mit Eckenschutz und Falltest." },
+      ],
+      fr: [
+        { q: "Quel est le MOQ pour des figurines en polyrésine sur mesure ?", a: "Notre MOQ démarre à 100 unités par modèle grâce aux moules en silicone sans outillage acier coûteux." },
+        { q: "Quelle différence entre polyrésine et résine PU ?", a: "La polyrésine chargée en poudre de pierre offre un poids valorisant à moindre coût pour la déco et les statues de jardin ; la résine PU est idéale pour les détails ultra-fins." },
+        { q: "Pouvez-vous sculpter à partir d'un croquis 2D ?", a: "Oui, nos sculpteurs 3D réalisent le fichier à valider avant l'échantillon physique peint (12–15 jours ouvrés)." },
+        { q: "Comment évitez-vous la casse pendant le transport maritime ou aérien ?", a: "Chaque pièce est calée dans une coque en mousse EPS sur mesure dans des cartons export 5 plis testés aux chutes." },
+      ],
+      es: [
+        { q: "¿Cuál es el MOQ para figuras de poliresina personalizadas?", a: "Nuestro MOQ comienza en 100 unidades por diseño utilizando moldes de silicona sin costosas herramientas de acero." },
+        { q: "¿En qué se diferencia la poliresina de la resina PU?", a: "La poliresina con polvo de piedra ofrece mayor peso y mejor costo para decoración y estatuas de jardín; la resina PU es ideal para piezas delgadas y rostros muy finos." },
+        { q: "¿Pueden fabricar a partir de bocetos 2D o fotos?", a: "Sí, nuestros escultores crean el modelo 3D para su aprobación antes de producir la muestra física pintada (12–15 días hábiles)." },
+        { q: "¿Cómo evitan roturas en el envío internacional?", a: "Cada figura va en un molde interior de espuma EPS a medida dentro de cajas reforzadas de 5 capas probadas contra caídas." },
+      ],
+      ja: [
+        { q: "カスタムポリレジンフィギュアのMOQは？", a: "1デザイン100個から生産可能です。シリコーン型を使用するため高額な金型費を抑えて小ロット展開できます。" },
+        { q: "ポリレジンとPUレジンの違いは何ですか？", a: "石粉配合のポリレジンは重厚感とコスト優位性があり雑貨・ガーデン像に最適。PUレジンは細い髪や繊細なアニメ造形に向いています。" },
+        { q: "2Dイラストや写真から立体化できますか？", a: "はい。社内3D原型師がデータを作成し承認後に塗装サンプルを製作します（12〜15営業日）。" },
+        { q: "国際輸送時の破損対策はどうしていますか？", a: "専用成形EPSフォームと5層強化輸出カートンで落下試験を実施し、破損補償体制も整えています。" },
+      ],
+      ko: [
+        { q: "맞춤 폴리레진 피규어 MOQ는 얼마인가요?", a: "디자인당 100개부터 시작합니다. 실리콘 몰드 공법으로 고가의 금형비 없이 소량 테스트 생산이 가능합니다." },
+        { q: "폴리레진과 PU 레진의 차이는 무엇인가요?", a: "돌가루가 배합된 폴리레진은 묵직한 무게감과 합리적 단가로 인테리어·정원용 조각상에 적합하며, PU 레진은 초정밀 캐릭터 디테일에 유리합니다." },
+        { q: "2D 스케치나 사진만으로 제작할 수 있나요?", a: "네, 자체 3D 조형사가 모델링을 제작해 승인받은 뒤 채색 샘플(12~15영업일)을 진행합니다." },
+        { q: "해외 배송 중 파손을 어떻게 방지하나요?", a: "제품 형태에 맞춘 EPS 폼 트레이와 5겹 강화 수출 박스에 낙하 테스트를 거쳐 안전하게 출고합니다." },
+      ],
+      ar: [
+        { q: "ما هو الحد الأدنى للطلب لتماثيل البولي ريزن المخصصة؟", a: "يبدأ الحد الأدنى من 100 قطعة لكل تصميم باستخدام قوالب السيليكون دون تكلفة قوالب فولاذية مرتفعة." },
+        { q: "ما الفرق بين البولي ريزن وراتنج البولي يوريثان PU؟", a: "البولي ريزن المخلوط بمسحوق الحجر يمنح ثقلًا ممتازًا وتكلفة اقتصادية للديكور وتماثيل الحدائق، بينما يناسب PU التفاصيل الدقيقة جدًا." },
+        { q: "هل يمكن التصنيع من رسم ثنائي الأبعاد أو صور؟", a: "نعم، يقوم نحاتونا بإنشاء نموذج ثلاثي الأبعاد للموافقة عليه قبل إنتاج العينة المطلية خلال 12–15 يوم عمل." },
+        { q: "كيف تحمون تماثيل البولي ريزن من الكسر أثناء الشحن؟", a: "يوضع كل تمثال في قالب فوم EPS مخصص داخل كراتين تصدير مقوّاة من 5 طبقات مجربة ضد السقوط." },
       ],
     },
   },

@@ -4,8 +4,8 @@
     "tagline": "Custom Resin Figurines Manufacturer (Sculpting & Moulding) | MOQ 100",
     "defaultDescription": "B2B custom resin figurine manufacturer in China. Sculpting, mould-making, casting and hand-painting under one roof. Low MOQ from 100 units, free 3D sculpting, CE/EN71/ASTM tested, worldwide shipping.",
     "products": {
-      "title": "Product Guide — 21 Custom Product Types for Your Design/IP",
-      "description": "Complete guide to 21 product types: resin crafts, 3D printing, PVC keychains, large mascots, metal pins, plush toys, and more. Find the right product type, material, MOQ and price for your design. Free technical consultation."
+      "title": "Custom Resin, Polyresin & Polystone Product Lines | MOQ 100",
+      "description": "12 custom resin product lines from our Shenzhen factory: IP figurines, collector statues, polyresin decor, blind boxes, dioramas, mascots & souvenirs. MOQ 100, 3D sculpting to hand-painting."
     },
     "portfolio": {
       "title": "Portfolio — Custom Resin Figurine Case Studies",
@@ -78,7 +78,7 @@
   "factoryIntro": {
     "kicker": "Inside Our Factory",
     "title": "Where Are Resin Figurines Manufactured?",
-    "description": "All our resin figurines are manufactured in our own 1,200㎡ factory in Shenzhen, China — 50+ skilled workers, 12+ years of experience, not outsourced, not subcontracted.",
+    "description": "All our custom resin figurines, polyresin giftware, and polystone statues are manufactured in our own 1,200㎡ resin statue factory in Shenzhen, China — 50+ skilled sculptors and painters, 12+ years of OEM experience, never outsourced or subcontracted.",
     "points": [
       "Our Mission: Support you from small-batch trials to large-scale commercial production",
       "Our Commitment: Technical Expertise, Solutions for Your Projects",
@@ -810,6 +810,10 @@
       {
         "title": "Resin Dioramas",
         "desc": "Low MOQ custom resin dioramas — miniature scenes sculpted, cast and hand-painted from your design."
+      },
+      {
+        "title": "Polyresin Figurines & Statues",
+        "desc": "Stone-filled polyresin decorative figurines, retail giftware, garden statues, and collectible sculptures cast in our Shenzhen factory (MOQ 100)."
       }
     ]
   },
@@ -1061,7 +1065,7 @@
       },
       {
         "q": "Can you ship worldwide?",
-        "a": "Yes. We ship by sea (FCL/LCL), air (DHL/FedEx/UPS), or rail (China–Europe). For runs under 200 units, air courier is usually most economical."
+        "a": "Yes. Every fragile resin or polyresin piece is packed in a custom-fitted EPS/EPE foam cavity inside drop-tested double-wall export cartons with corner protection, backed by our transit breakage replacement guarantee. We ship DDP/DDU worldwide by air courier (DHL/FedEx/UPS), sea (FCL/LCL), or rail."
       },
       {
         "q": "Can I visit the factory in China?",
@@ -1069,7 +1073,7 @@
       },
       {
         "q": "What resin materials do you use?",
-        "a": "We work with polyurethane resin (for detailed figurines) and polystone (for heavier statues). Both are non-toxic, CE/EN71/ASTM certified, and suitable for retail."
+        "a": "We cast three in-house resin systems: polyurethane (PU) resin for crisp fine-detail anime and IP figurines, polyresin (stone-powder-filled polyester resin) for cost-effective retail decor, souvenirs, and garden statues, and high-density polystone for heavy collector sculptures. All formulations are non-toxic and CE / EN71 / ASTM F963 testable."
       },
       {
         "q": "How do you ensure quality consistency?",
@@ -1081,7 +1085,7 @@
       },
       {
         "q": "Do you sign NDA and protect my IP?",
-        "a": "Yes. We sign client NDAs by default — your sculpts, art and IP stay protected. We never reuse a custom-sculpted figure for another client. All artwork, sketches, 3D files, brand assets or character IP you share with us remains your property."
+        "a": "Yes. We sign enforceable bilingual English–Chinese NNN (Non-Use, Non-Disclosure, Non-Circumvention) agreements by default — your sculpts, 3D files, and character IP stay strictly protected. We never display unreleased client designs publicly or reuse custom molds for any third party."
       },
       {
         "q": "Who owns the molds and 3D files?",
@@ -1106,7 +1110,7 @@
   "productGuide": {
     "meta": {
       "title": "Resin Feasibility Guide — Is Your Design Suitable for Resin?",
-      "description": "Not every design is suitable for resin. We help you evaluate whether your concept works with resin material before production. Honest technical assessment, free consultation."
+      "description": "Compare 12 custom resin, polyresin, polystone, and PU figurine production lines from our Shenzhen factory. Evaluate material fit, MOQ 100, sculpting timelines, and export packaging before sampling."
     },
     "hero": {
       "title": "Is My Design, IP or Mascot Suitable for Resin or Polystone?",

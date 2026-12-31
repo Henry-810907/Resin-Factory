@@ -5,7 +5,25 @@ import { notFound } from "next/navigation";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { isLocale, type Locale, locales, localeMeta } from "@/i18n/settings";
 import { BLOG_POSTS, getPostBySlug, type BlogImageBlock } from "@/lib/blog-posts";
+import { getProductPageBySlug } from "@/lib/product-pages";
 import { ArticleJsonLd, BreadcrumbJsonLd } from "@/lib/jsonld";
+
+/** 按文章主题精准映射 3 个最匹配的产品落地页（彻底打通博客权重回流核心找厂页） */
+const BLOG_RELATED_PRODUCTS: Record<string, string[]> = {
+  "polyurethane-vs-polystone": ["custom-polyresin-figurines", "custom-resin-statues", "ip-based-resin-figurines"],
+  "small-stone-statues-weathering-texture": ["custom-resin-statues", "custom-polyresin-figurines", "cultural-tourism-souvenirs"],
+  "low-moq-indie-designer-toys": ["ip-based-resin-figurines", "blind-box-series", "custom-resin-dioramas"],
+  "north-park-mascot-launch": ["corporate-mascot-promotional", "custom-polyresin-figurines", "custom-resin-statues"],
+  "esports-team-resin-drops": ["ip-based-resin-figurines", "blind-box-series", "custom-resin-statues"],
+  "custom-resin-figurines-sculpting-and-moulding-guide": ["ip-based-resin-figurines", "custom-resin-statues", "custom-polyresin-figurines"],
+  "fixing-resin-figurine-expression-case-studies": ["ip-based-resin-figurines", "custom-resin-statues", "blind-box-series"],
+  "why-sample-and-mass-production-look-different": ["ip-based-resin-figurines", "custom-polyresin-figurines", "custom-resin-statues"],
+  "how-to-prevent-bubbles-in-resin-figurines": ["custom-resin-statues", "custom-resin-dioramas", "custom-polyresin-figurines"],
+  "sketch-to-master": ["ip-based-resin-figurines", "custom-resin-statues", "custom-resin-dioramas"],
+  "sample-development-process": ["ip-based-resin-figurines", "custom-polyresin-figurines", "blind-box-series"],
+  "airbrush-vs-hand-brush": ["ip-based-resin-figurines", "custom-resin-statues", "home-decor-figurines"],
+  "recycled-resin-2025-numbers": ["custom-polyresin-figurines", "home-decor-figurines", "corporate-mascot-promotional"],
+};
 
 // ISR: 每 15 分钟重新验证
 export const revalidate = 900;
@@ -204,6 +222,51 @@ export default async function BlogPostPage({ params }: Props) {
                 );
               })}
             </div>
+
+            {/* 权重回流与实操承接带：将深度技术文章的搜索与 AI 引用导回核心找厂页与产品落地页 */}
+            <aside className="mt-10 pt-8 border-t border-slate-200">
+              <p className="text-xs uppercase tracking-[0.18em] text-brand-orange font-bold mb-2">
+                Direct Factory Capabilities
+              </p>
+              <p className="text-sm sm:text-base text-slate-600 leading-relaxed mb-5">
+                Looking for a direct{" "}
+                <Link href={`/${lang}`} className="font-semibold text-brand-dark underline decoration-brand-orange/60 underline-offset-4 hover:text-brand-orange">
+                  custom resin figurines manufacturer
+                </Link>{" "}
+                in Shenzhen? Explore our matching OEM product lines (MOQ 100) or review our{" "}
+                <Link href="/en/resources/custom-resin-manufacturers-compared" className="font-semibold text-brand-dark underline decoration-brand-orange/60 underline-offset-4 hover:text-brand-orange">
+                  2027 custom resin manufacturers comparison
+                </Link>
+                .
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                {(BLOG_RELATED_PRODUCTS[params.slug] ?? ["ip-based-resin-figurines", "custom-resin-statues", "custom-polyresin-figurines"])
+                  .map((s) => getProductPageBySlug(s))
+                  .filter((p): p is NonNullable<typeof p> => Boolean(p))
+                  .map((prod) => {
+                    const pCat = dict.productCategories.categories[prod.categoryIndex];
+                    return (
+                      <Link
+                        key={prod.slug}
+                        href={`/${lang}/products/${prod.slug}`}
+                        className="group rounded-xl border border-slate-200 bg-slate-50 hover:border-brand-orange hover:bg-white p-4 transition flex flex-col justify-between"
+                      >
+                        <div>
+                          <div className="text-sm font-bold text-brand-dark group-hover:text-brand-orange transition mb-1">
+                            {pCat?.title ?? prod.slug}
+                          </div>
+                          <div className="text-xs text-slate-500">
+                            {prod.moq} · {prod.sampleLeadTime}
+                          </div>
+                        </div>
+                        <span className="text-xs font-semibold text-brand-orange mt-3 inline-block">
+                          View specs &amp; MOQ →
+                        </span>
+                      </Link>
+                    );
+                  })}
+              </div>
+            </aside>
           </div>
         </section>
 

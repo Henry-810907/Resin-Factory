@@ -107,6 +107,9 @@ export default async function LangLayout({ children, params }: LayoutProps) {
         ],
         knowsAbout: [
           "Custom resin figurine manufacturing",
+          "Polyresin figurine manufacturing",
+          "Custom resin statue manufacturing",
+          "Polystone sculpture OEM",
           "3D sculpting",
           "Silicone mold making",
           "Polyurethane resin casting",

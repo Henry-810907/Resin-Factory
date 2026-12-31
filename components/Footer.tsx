@@ -85,6 +85,11 @@ export default function Footer({ dict, navDict, lang }: Props) {
                   <Link href={prefixed(l.href)} className="hover:text-brand-orange transition">{l.label}</Link>
                 </li>
               ))}
+              <li>
+                <Link href="/en/resources/custom-resin-manufacturers-compared" className="hover:text-brand-orange transition">
+                  Manufacturers Compared (2027)
+                </Link>
+              </li>
             </ul>
           </div>
         </div>
