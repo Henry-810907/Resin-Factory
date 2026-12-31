@@ -164,6 +164,52 @@ export default async function ContactPage({ params }: Props) {
           <p className="text-[11px] text-center text-slate-400 mt-5">{c.privacy}</p>
         </div>
       </section>
+
+      {/* 报价前指南：减少采购犹豫 + 补足联系页实用采购信息深度 */}
+      <section className="bg-slate-50 border-t border-slate-200 py-10 md:py-14">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6">
+          <h2 className="text-xl sm:text-2xl font-bold text-brand-dark mb-2">
+            What to Include for a Fast, Accurate 12-Hour Resin Factory Quote
+          </h2>
+          <p className="text-sm sm:text-base text-slate-600 max-w-3xl mb-6 leading-relaxed">
+            You do not need finished 3D CAD files to get started. Even a rough 2D sketch, reference photo, target
+            height, and estimated quantity lets our Shenzhen engineering team prepare a realistic sample and bulk cost
+            breakdown within 12 hours.
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+              <h3 className="text-sm sm:text-base font-bold text-brand-dark mb-2">
+                1. Artwork, Height &amp; Material Preference
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Share PNG, JPG, PDF, AI, or STL/ZTL files along with approximate height (typically 6 cm to 50 cm). Not
+                sure whether polyurethane (PU) resin, stone-filled polyresin, or heavy polystone fits best? Tell us how
+                the piece will be sold and our engineers will recommend the most economical resin system.
+              </p>
+            </div>
+            <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+              <h3 className="text-sm sm:text-base font-bold text-brand-dark mb-2">
+                2. Order Quantity, Timeline &amp; Compliance
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Standard MOQ is 100 units per custom sculpt, with one-off prototypes available for concept review.
+                Samples finish in 12–15 business days and bulk production runs about 20 days after golden-sample
+                approval. Let us know if you require CE, EN71, ASTM F963, or REACH lab test reports.
+              </p>
+            </div>
+            <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+              <h3 className="text-sm sm:text-base font-bold text-brand-dark mb-2">
+                3. Bilingual NNN Protection &amp; Export Delivery
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                We sign enforceable English–Chinese NNN agreements before reviewing confidential IP files, and 100% of
+                custom silicone molds and 3D sculpts belong to you. Finished figurines ship worldwide by air courier or
+                sea DDP in custom-fitted EPS foam drop-tested export cartons.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

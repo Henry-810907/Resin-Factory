@@ -102,6 +102,51 @@ export default async function PortfolioPage({ params }: Props) {
         </div>
       </section>
 
+      {/* 工程交付与 NNN 保密说明（补足案例页 B2B 采购干货与字数深度） */}
+      <section className="py-10 md:py-14 bg-slate-50 border-t border-slate-200">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6">
+          <div className="max-w-3xl mb-6">
+            <p className="text-xs uppercase tracking-[0.2em] text-brand-orange font-bold mb-2">
+              In-House Production Standards
+            </p>
+            <h2 className="text-2xl sm:text-3xl font-bold text-brand-dark mb-2 tracking-tight">
+              From 2D Concept to Bulk Export — How Every Portfolio Piece Is Built
+            </h2>
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              Every custom figurine, polyresin statue, blind-box toy, and miniature diorama shown above is sculpted,
+              molded, vacuum-cast, and hand-painted inside our own 1,200㎡ Shenzhen factory (MOQ 100 units per design).
+              Client-confidential IP projects are withheld under bilingual NNN agreements and only authorized samples
+              appear in this public gallery.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+            {[
+              {
+                t: "1. 3D Sculpt & Master Pattern",
+                d: "Send 2D sketches, photos, or STL/ZTL files. Our sculptors build high-resolution 3D models and SLA master patterns for approval before molding (12–15 business days).",
+              },
+              {
+                t: "2. 70–80 Cast Silicone Molds",
+                d: "We cast polyurethane (PU), stone-filled polyresin, and polystone in vacuum chambers to eliminate air bubbles, retiring silicone molds after 70–80 pours to keep edges crisp.",
+              },
+              {
+                t: "3. Golden Sample & Paint QC",
+                d: "Pantone colors are pre-mixed in bulk and checked against one signed physical golden sample. Every figurine passes 100% visual inspection under AQL 2.5 standards.",
+              },
+              {
+                t: "4. Drop-Tested Export Packing",
+                d: "Each fragile statue sits in a custom-molded EPS/EPE foam cavity inside a 5-ply corner-guarded export carton for safe air or sea DDP delivery worldwide.",
+              },
+            ].map((item) => (
+              <div key={item.t} className="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+                <h3 className="text-sm font-bold text-brand-dark mb-2">{item.t}</h3>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{item.d}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="bg-brand-bgAlt py-10 md:py-14">
         <div className="max-w-5xl mx-auto px-5 sm:px-6 text-center">
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-brand-dark mb-4 sm:mb-5 tracking-tight">{p.ctaTitle}</h2>

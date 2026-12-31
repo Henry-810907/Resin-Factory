@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: LayoutProps): Promise<Metadat
 
   return {
     metadataBase: new URL(SITE_URL),
-    title: { default: title, template: `%s · ${dict.meta.siteName}` },
+    title: { default: title, template: "%s" },
     description: desc,
     alternates: { canonical: `/${lang}`, languages },
     openGraph: {
@@ -102,9 +102,6 @@ export default async function LangLayout({ children, params }: LayoutProps) {
         },
         areaServed: "Worldwide",
         description: dict.meta.defaultDescription,
-        sameAs: [
-          "https://www.linkedin.com/company/resin-factory",
-        ],
         knowsAbout: [
           "Custom resin figurine manufacturing",
           "Polyresin figurine manufacturing",

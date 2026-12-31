@@ -126,8 +126,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
   languages["x-default"] = `${SITE_URL}/en/blog/${params.slug}`;
 
+  const seoTitle =
+    meta.title.length > 68
+      ? meta.title.slice(0, 65).replace(/[\s\-—:|,]+[^\s\-—:|,]*$/, "").trim()
+      : meta.title;
+
   return {
-    title: meta.title,
+    title: seoTitle,
     description: meta.excerpt,
     alternates: {
       canonical: `${SITE_URL}/${params.lang}/blog/${params.slug}`,

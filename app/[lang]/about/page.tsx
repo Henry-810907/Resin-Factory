@@ -121,6 +121,33 @@ export default async function AboutPage({ params }: Props) {
               </div>
             ))}
           </div>
+
+          <div className="mt-10 bg-white rounded-xl border border-slate-200 p-6 md:p-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div>
+              <h3 className="text-base font-bold text-brand-dark mb-2">Three In-House Resin Systems</h3>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                We pour polyurethane (PU) resin for crisp fine-detail character figures, stone-filled polyresin for
+                economical home decor and outdoor garden statues, and high-density polystone for heavy collector pieces
+                — all vacuum-degassed under one roof in Shenzhen.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-base font-bold text-brand-dark mb-2">IP Security &amp; Mold Ownership</h3>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Every OEM project is protected by a bilingual English–Chinese NNN (Non-Use, Non-Disclosure,
+                Non-Circumvention) agreement. Custom 3D sculpts and production molds belong 100% to the client and are
+                archived exclusively for your reorders or destroyed upon request.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-base font-bold text-brand-dark mb-2">Lab Testing &amp; Safe Export</h3>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Materials and hand-painted finishes pass CE, EN71-1/2/3, ASTM F963, and REACH standards via SGS or
+                Intertek. Every export order is packed in custom-fitted EPS/EPE foam shells inside drop-tested double-wall
+                cartons for worldwide air or sea DDP delivery.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
