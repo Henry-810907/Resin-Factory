@@ -94,6 +94,16 @@ export default function ContactForm({ dict, lang }: Props) {
         setStatus("error");
         return;
       }
+      // GA4 标准询盘转化事件（在 GA4 后台将 generate_lead 标为「关键事件」即可统计各渠道转化）
+      if (typeof window !== "undefined" && typeof (window as any).gtag === "function") {
+        (window as any).gtag("event", "generate_lead", {
+          currency: "USD",
+          lead_source: attr.source || "Direct",
+          landing_page: attr.landing || "",
+          language: lang,
+          method: "contact_form",
+        });
+      }
       // Google Ads 转化追踪
       if (typeof window !== "undefined" && typeof (window as any).gtag_report_conversion === "function") {
         (window as any).gtag_report_conversion();
