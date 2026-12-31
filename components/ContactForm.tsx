@@ -2,6 +2,7 @@
 
 import { useState, FormEvent, useRef } from "react";
 import CustomSelect from "./CustomSelect";
+import { readAttribution } from "./SourceTracker";
 import type { Dictionary } from "@/i18n/get-dictionary";
 import type { Locale } from "@/i18n/settings";
 
@@ -67,6 +68,14 @@ export default function ContactForm({ dict, lang }: Props) {
     const formEl = e.currentTarget;
     const data = new FormData(formEl);
     data.set("_lang", lang);
+
+    // 附带首次访问来源归因（SourceTracker V2 写入的 30 天 Cookie）
+    const attr = readAttribution();
+    data.set("_source", attr.source || "Direct");
+    data.set("_landing", attr.landing || window.location.pathname || "");
+    data.set("_referrer", attr.ref || "");
+    data.set("_first_visit", attr.at || "");
+    data.set("_submit_page", window.location.pathname || "");
     
     // 清除表单中的文件输入，使用 selectedFiles 中的文件
     data.delete("attachment");

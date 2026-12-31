@@ -64,6 +64,7 @@ export async function POST(request: NextRequest) {
       request.headers.get("x-forwarded-for")?.split(",")[0].trim() ||
       request.headers.get("x-real-ip") ||
       "unknown";
+    const country = (request.headers.get("cf-ipcountry") || "").trim().toUpperCase();
     if (rateLimited(ip)) {
       return NextResponse.json({ error: "Too many requests. Please try again later." }, { status: 429 });
     }
@@ -82,6 +83,11 @@ export async function POST(request: NextRequest) {
     const quantity = get("quantity");
     const message = get("message");
     const lang = get("_lang") || "en";
+    const source = get("_source").slice(0, 120) || "Direct";
+    const landing = get("_landing").slice(0, 200);
+    const referrer = get("_referrer").slice(0, 200);
+    const firstVisit = get("_first_visit").slice(0, 32);
+    const submitPage = get("_submit_page").slice(0, 200);
 
     // 必填校验
     if (!fullName || !email) {
@@ -114,7 +120,12 @@ export async function POST(request: NextRequest) {
     const smtpTransport = getTransport();
 
     const inquiryTo = process.env.INQUIRY_TO_EMAIL || SMTP_USER;
-    const subject = `New Inquiry · ${fullName} · Resin Figurine`;
+    const subject = `New Inquiry · ${fullName} · ${source}${country ? " (" + country + ")" : ""} · Resin Figurine`;
+
+    const landingDisplay = landing
+      ? `${escapeHtml(landing)}${firstVisit ? ` <span style="color:#64748b">(${escapeHtml(firstVisit)})</span>` : ""}`
+      : "—";
+    const ipDisplay = country ? `${escapeHtml(country)} · ${escapeHtml(ip)}` : escapeHtml(ip);
 
     const tableHtml = `
       <table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;font-size:14px;width:100%;max-width:640px;border:1px solid #e2e8f0;border-radius:8px;overflow:hidden">
@@ -123,8 +134,12 @@ export async function POST(request: NextRequest) {
         ${cell("Phone / WhatsApp", escapeHtml(phone))}
         ${cell("Estimated quantity", escapeHtml(quantity))}
         ${cell("Message", escapeHtml(message).replace(/\n/g, "<br/>"))}
-        ${cell("Language", lang)}
-        ${cell("IP", escapeHtml(ip))}
+        ${cell("Source", `<strong>${escapeHtml(source)}</strong>`)}
+        ${cell("First landing page", landingDisplay)}
+        ${cell("Referrer / UTM", escapeHtml(referrer))}
+        ${cell("Submit page", escapeHtml(submitPage))}
+        ${cell("Language", escapeHtml(lang))}
+        ${cell("Country / IP", ipDisplay)}
         ${cell("Attachments", attachments.length ? attachments.map((a) => escapeHtml(a.filename)).join("<br/>") : "—")}
       </table>
     `;
