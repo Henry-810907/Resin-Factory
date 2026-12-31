@@ -18,7 +18,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (params.lang !== "en") return {};
-  const title = "12 Custom Resin Figurine Manufacturers Compared (2027 US Audit)";
+  const title = "12 Custom Resin Manufacturers Compared: 2027 US SERP Audit";
   const description =
     "Neutral 2027 audit of 12 custom resin figurine, statue & polyresin OEM manufacturers appearing across US Page-1 sourcing queries. Public facts, visibility counts, and what to verify before paying a deposit.";
   return {
@@ -220,7 +220,7 @@ export default function ResinManufacturersComparedPage({ params }: Props) {
               Independent US SERP Visibility Audit · Data Read {AUDIT_DATE}
             </p>
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-brand-dark tracking-tight leading-tight mb-4">
-              12 Custom Resin Figurine Manufacturers Compared (2027)
+              12 Custom Resin Manufacturers Compared (2027)
             </h1>
             <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-3xl">
               Short answer: there is no single best custom resin factory for every project. The right partner depends on

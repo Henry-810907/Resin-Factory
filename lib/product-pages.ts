@@ -1275,7 +1275,7 @@ export const PRODUCT_PAGES: ProductPageSpec[] = [
     geoInsights: [
       {
         q: "What makes a Shenzhen resin statue factory different from general gift traders?",
-        a: "Working directly with a dedicated China resin statue factory keeps 3D sculpting, master pattern finishing, vacuum-degassed casting, and hand painting under one roof. Engineers fix undercut or weight-balance issues before molding instead of discovering defects after bulk casting.",
+        a: "Working directly with a dedicated resin statue factory China keeps 3D sculpting, master pattern finishing, vacuum-degassed casting, and hand painting under one roof. Experienced resin statue manufacturers fix undercut and weight-balance issues before molding instead of discovering defects during bulk production.",
       },
       {
         q: "Should I pick polystone, polyresin, or PU resin for a 20–40 cm collector statue?",
@@ -1294,7 +1294,7 @@ export const PRODUCT_PAGES: ProductPageSpec[] = [
     productionLeadTime: "~20 days",
     certifications: "CE / EN71 / ASTM F963 / Drop-Test Packaging",
     seoTitle: {
-      en: "Custom Resin Statue & Sculpture Manufacturer | MOQ 100 China Factory",
+      en: "Resin Statue Factory China | Custom Resin Statue Manufacturers",
       de: "Hersteller für Harz-Statuen & Skulpturen | MOQ 100",
       fr: "Fabricant de statues & sculptures en résine sur mesure | MOQ 100",
       es: "Fabricante de estatuas y esculturas de resina | MOQ 100",
@@ -1303,7 +1303,7 @@ export const PRODUCT_PAGES: ProductPageSpec[] = [
       ar: "مصنع تماثيل ومنحوتات الراتنج المخصصة | MOQ 100",
     },
     seoDesc: {
-      en: "Direct China resin statue factory for custom sculptures, busts, and decorative statues. Polystone or PU resin, hand-painted, 15-day sampling, MOQ 100, global DDP shipping.",
+      en: "Direct resin statue factory China for collector polystone and custom statues. Unlike trading agents, our in-house resin statue manufacturers handle 3D sculpting, silicone molding, vacuum casting, hand painting, and drop-tested export foam packaging at MOQ 100.",
       de: "Direkte Fabrik für maßgefertigte Harz-Statuen, Büsten und Deko-Skulpturen. Polystone oder PU-Harz, handbemalt, 15-Tage-Muster, MOQ 100.",
       fr: "Usine directe en Chine de statues, bustes et sculptures décoratives en résine. Polystone ou PU, peints à la main, échantillon en 15 jours, MOQ 100.",
       es: "Fábrica directa en China de estatuas, bustos y esculturas decorativas de resina. Polystone o PU, pintado a mano, muestra en 15 días, MOQ 100.",
@@ -1606,7 +1606,7 @@ export const PRODUCT_PAGES: ProductPageSpec[] = [
       },
       {
         q: "Why source custom polyresin figurines from a China factory instead of catalog wholesalers?",
-        a: "Wholesale directories mostly resell generic stock molds shared by dozens of retailers. A direct Shenzhen polyresin manufacturer sculpts your proprietary 3D design under a bilingual NNN agreement, gives you 100% mold ownership, and matches your exact Pantone palette.",
+        a: "Directory listings mostly resell generic stock molds shared across dozens of retailers. Dedicated polyresin manufacturers in Shenzhen sculpt your proprietary 3D design under a bilingual NNN agreement, grant 100% mold ownership, and match your exact Pantone palette.",
       },
       {
         q: "Are custom polyresin statues suitable for outdoor garden and retail gift use?",
@@ -1621,7 +1621,7 @@ export const PRODUCT_PAGES: ProductPageSpec[] = [
     productionLeadTime: "~20 days",
     certifications: "CE · EN71 · ASTM F963 · REACH",
     seoTitle: {
-      en: "Custom Polyresin Figurines & Statues Manufacturer | China OEM Factory",
+      en: "Polyresin Figurine Manufacturers | China Polyresin Manufacturer",
       de: "Hersteller für Polyresin-Figuren & Statuen nach Maß | China OEM",
       fr: "Fabricant de figurines et statues en polyrésine sur mesure | Usine OEM",
       es: "Fabricante de figuras y estatuas de poliresina a medida | Fábrica China",
@@ -1630,7 +1630,7 @@ export const PRODUCT_PAGES: ProductPageSpec[] = [
       ar: "مصنع تماثيل ومجسمات البولي ريزن المخصصة | OEM الصين MOQ 100",
     },
     seoDesc: {
-      en: "Direct China polyresin manufacturer for custom polyresin figurines, decorative home statues, garden ornaments, and retail giftware. In-house 3D sculpting, molding, hand painting & drop-tested foam export packaging. MOQ 100.",
+      en: "Direct China polyresin manufacturer and polyresin figurine manufacturers for custom home decor, retail giftware, and outdoor sculptures. As experienced polyresin statue manufacturers, we handle 3D sculpting, casting, hand painting & drop-tested foam export packaging at MOQ 100.",
       de: "Direkter Polyresin-Hersteller in China für maßgeschneiderte Polyresin-Figuren, Wohn- und Gartenstatuen sowie Geschenkartikel. 3D-Modellierung, Guss, Handbemalung & bruchsichere Schaumverpackung. MOQ 100.",
       fr: "Fabricant direct de polyrésine en Chine pour figurines décoratives, statues de jardin et articles cadeaux sur mesure. Sculpture 3D, moulage, peinture main et emballage mousse anti-casse. MOQ 100.",
       es: "Fabricante directo de poliresina en China para figuras decorativas, estatuas de jardín y regalos minoristas a medida. Escultura 3D, moldeo, pintura a mano y embalaje de espuma. MOQ 100.",
