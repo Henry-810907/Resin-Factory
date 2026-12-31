@@ -83,11 +83,33 @@ export async function POST(request: NextRequest) {
     const quantity = get("quantity");
     const message = get("message");
     const lang = get("_lang") || "en";
-    const source = get("_source").slice(0, 120) || "Direct";
-    const landing = get("_landing").slice(0, 200);
-    const referrer = get("_referrer").slice(0, 200);
-    const firstVisit = get("_first_visit").slice(0, 32);
-    const submitPage = get("_submit_page").slice(0, 200);
+
+    // 双保险：若旧缓存前端未提交追踪字段，服务端直接从 rf_attr Cookie 与 HTTP Referer 兜底读取
+    let cookieAttr: { source?: string; landing?: string; ref?: string; at?: string } = {};
+    const rawAttrCookie = request.cookies.get("rf_attr")?.value;
+    if (rawAttrCookie) {
+      try {
+        cookieAttr = JSON.parse(decodeURIComponent(rawAttrCookie));
+      } catch {
+        cookieAttr = {};
+      }
+    }
+    let headerSubmitPath = "";
+    const reqReferer = request.headers.get("referer") || "";
+    if (reqReferer) {
+      try {
+        headerSubmitPath = new URL(reqReferer).pathname;
+      } catch {
+        headerSubmitPath = "";
+      }
+    }
+
+    const formSource = get("_source").slice(0, 120);
+    const source = (formSource && formSource !== "Direct" ? formSource : cookieAttr.source || formSource || "Direct").slice(0, 120);
+    const landing = (get("_landing") || cookieAttr.landing || "").slice(0, 200);
+    const referrer = (get("_referrer") || cookieAttr.ref || "").slice(0, 200);
+    const firstVisit = (get("_first_visit") || cookieAttr.at || "").slice(0, 32);
+    const submitPage = (get("_submit_page") || headerSubmitPath || "").slice(0, 200);
 
     // 必填校验
     if (!fullName || !email) {
