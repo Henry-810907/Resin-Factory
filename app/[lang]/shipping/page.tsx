@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!isLocale(params.lang)) return {};
   const dict = await getDictionary(params.lang as Locale);
   return {
-    title: dict.legal.shipping.title,
+    title: `${dict.legal.shipping.title} | ${dict.meta.siteName}`,
     description: dict.legal.shipping.intro,
     alternates: { canonical: `/${params.lang}/shipping` },
     robots: { index: true, follow: true },

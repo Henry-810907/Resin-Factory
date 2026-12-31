@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!isLocale(params.lang)) return {};
   const dict = await getDictionary(params.lang as Locale);
   return {
-    title: dict.legal.privacy.title,
+    title: `${dict.legal.privacy.title} | ${dict.meta.siteName}`,
     description: dict.legal.privacy.intro,
     alternates: { canonical: `/${params.lang}/privacy` },
     robots: { index: true, follow: true },
