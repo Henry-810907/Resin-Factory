@@ -1630,7 +1630,7 @@ export const PRODUCT_PAGES: ProductPageSpec[] = [
       ar: "مصنع تماثيل ومجسمات البولي ريزن المخصصة | OEM الصين MOQ 100",
     },
     seoDesc: {
-      en: "Direct China polyresin manufacturer and polyresin figurine manufacturers for custom home decor, retail giftware, and outdoor sculptures. As experienced polyresin statue manufacturers, we handle 3D sculpting, casting, hand painting & drop-tested foam export packaging at MOQ 100.",
+      en: "Direct China polyresin manufacturer for custom polyresin figurines, home decor, and UV outdoor statues — 3D sculpt to hand painting at MOQ 100.",
       de: "Direkter Polyresin-Hersteller in China für maßgeschneiderte Polyresin-Figuren, Wohn- und Gartenstatuen sowie Geschenkartikel. 3D-Modellierung, Guss, Handbemalung & bruchsichere Schaumverpackung. MOQ 100.",
       fr: "Fabricant direct de polyrésine en Chine pour figurines décoratives, statues de jardin et articles cadeaux sur mesure. Sculpture 3D, moulage, peinture main et emballage mousse anti-casse. MOQ 100.",
       es: "Fabricante directo de poliresina en China para figuras decorativas, estatuas de jardín y regalos minoristas a medida. Escultura 3D, moldeo, pintura a mano y embalaje de espuma. MOQ 100.",

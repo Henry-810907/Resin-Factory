@@ -237,18 +237,18 @@ export default async function BlogPostPage({ params }: Props) {
                 Direct Factory Capabilities
               </p>
               <p className="text-sm sm:text-base text-slate-600 leading-relaxed mb-5">
-                Looking for a direct{" "}
+                Looking to produce your design with{" "}
                 <Link href={`/${lang}`} className="font-semibold text-brand-dark underline decoration-brand-orange/60 underline-offset-4 hover:text-brand-orange">
-                  {["polyurethane-vs-polystone", "fixing-resin-figurine-expression-case-studies", "why-sample-and-mass-production-look-different", "how-to-prevent-bubbles-in-resin-figurines"].includes(params.slug)
-                    ? "resin figurine manufacturer"
-                    : "custom resin figurines manufacturer"}
+                  {["polyurethane-vs-polystone", "fixing-resin-figurine-expression-case-studies"].includes(params.slug)
+                    ? "a direct resin figurine manufacturer"
+                    : params.slug === "low-moq-indie-designer-toys"
+                      ? "our B2B resin figure factory"
+                      : params.slug === "custom-resin-figurines-sculpting-and-moulding-guide"
+                        ? "a custom resin figurines manufacturer"
+                        : "Resin Factory"}
                 </Link>{" "}
-                in Shenzhen? We are a direct{" "}
-                <Link href={`/${lang}`} className="font-semibold text-brand-dark underline decoration-brand-orange/60 underline-offset-4 hover:text-brand-orange">
-                  B2B resin figure factory
-                </Link>{" "}
-                running sculpting, moulding, casting and hand painting under one roof. Explore our matching OEM product
-                lines (MOQ 100) or review our{" "}
+                in Shenzhen? We run 3D sculpting, moulding, casting and hand painting under one roof (MOQ 100). Explore
+                our matching OEM product lines below or review our{" "}
                 <Link href="/en/resources/custom-resin-manufacturers-compared" className="font-semibold text-brand-dark underline decoration-brand-orange/60 underline-offset-4 hover:text-brand-orange">
                   2027 custom resin manufacturers comparison
                 </Link>

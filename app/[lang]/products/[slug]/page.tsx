@@ -235,27 +235,103 @@ export default async function ProductDetailPage({ params }: Props) {
               Key Production Questions Buyers Ask Before Sampling
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-              {geoInsights.map((card, i) => (
-                <div
-                  key={i}
-                  className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between"
-                >
-                  <div>
-                    <h3 className="text-base font-bold text-brand-dark mb-2.5 leading-snug">
-                      {card.q}
-                    </h3>
-                    <p className="text-sm text-slate-600 leading-relaxed">{card.a}</p>
+              {geoInsights.map((card, i) => {
+                const guideLinks = [
+                  { href: `/${lang}/blog/polyurethane-vs-polystone`, label: "Full material guide →" },
+                  { href: `/${lang}/blog/sample-development-process`, label: "Full sampling process →" },
+                  { href: `/${lang}/blog/how-to-prevent-bubbles-in-resin-figurines`, label: "Casting & QC notes →" },
+                ];
+                const guide = guideLinks[i % guideLinks.length];
+                return (
+                  <div
+                    key={i}
+                    className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between"
+                  >
+                    <div>
+                      <h3 className="text-base font-bold text-brand-dark mb-2.5 leading-snug">
+                        {card.q}
+                      </h3>
+                      <p className="text-sm text-slate-600 leading-relaxed">{card.a}</p>
+                    </div>
+                    <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold">
+                      <Link href={guide.href} className="text-slate-600 hover:text-brand-orange transition">
+                        {guide.label}
+                      </Link>
+                      <Link href={`/${lang}/contact`} className="text-brand-orange hover:underline">
+                        Ask engineer
+                      </Link>
+                    </div>
                   </div>
-                  <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold">
-                    <Link href={`/${lang}`} className="text-slate-600 hover:text-brand-orange transition">
-                      Custom resin figurines manufacturer →
-                    </Link>
-                    <Link href={`/${lang}/contact`} className="text-brand-orange hover:underline">
-                      Ask engineer
-                    </Link>
-                  </div>
-                </div>
-              ))}
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Polyresin 专属工程选材对比表（位于页面前 30% 黄金引用区，纯静态 HTML 表格供 Google + AI 抽取） */}
+      {lang === "en" && page.slug === "custom-polyresin-figurines" && (
+        <section className="bg-white py-10 md:py-12 border-t border-slate-200">
+          <div className="max-w-7xl mx-auto px-5 sm:px-6">
+            <p className="text-xs uppercase tracking-[0.2em] text-brand-orange font-bold mb-2">
+              Material Engineering Benchmark · 2027
+            </p>
+            <h2 className="text-2xl sm:text-3xl font-bold text-brand-dark mb-3">
+              Polyresin vs. Polyurethane (PU) Resin vs. Polystone: How to Choose
+            </h2>
+            <p className="text-sm sm:text-base text-slate-600 max-w-3xl mb-6 leading-relaxed">
+              Every resin system is poured in-house at our Shenzhen workshop (MOQ 100 per design). Use this factory
+              engineering table to match your figurine geometry, target unit cost, and display environment before tooling.
+            </p>
+            <div className="overflow-x-auto rounded-xl border border-slate-200">
+              <table className="w-full text-left border-collapse text-sm">
+                <thead>
+                  <tr className="bg-brand-dark text-white">
+                    <th className="py-3 px-4 font-semibold">Spec / Criterion</th>
+                    <th className="py-3 px-4 font-semibold">Polyresin (Stone-Filled)</th>
+                    <th className="py-3 px-4 font-semibold">Polystone (High-Stone)</th>
+                    <th className="py-3 px-4 font-semibold">Pure PU Resin</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-200 text-slate-700">
+                  <tr className="bg-white">
+                    <td className="py-3 px-4 font-semibold text-brand-dark">Composition</td>
+                    <td className="py-3 px-4">Unsaturated polyester resin + calcium carbonate / stone powder</td>
+                    <td className="py-3 px-4">Higher stone-powder filler ratio for heavy cold-cast weight</td>
+                    <td className="py-3 px-4">Unfilled two-part polyurethane resin (vacuum degassed)</td>
+                  </tr>
+                  <tr className="bg-slate-50">
+                    <td className="py-3 px-4 font-semibold text-brand-dark">Unit Cost Tier (at MOQ 100–500)</td>
+                    <td className="py-3 px-4 font-medium text-emerald-700">Most economical (lowest raw material cost)</td>
+                    <td className="py-3 px-4">Mid-range (heavier freight &amp; foam shell)</td>
+                    <td className="py-3 px-4">Higher per gram (precision resin)</td>
+                  </tr>
+                  <tr className="bg-white">
+                    <td className="py-3 px-4 font-semibold text-brand-dark">Fine Detail &amp; Thin Parts</td>
+                    <td className="py-3 px-4">Good for solid silhouettes, textures &amp; carved patterns</td>
+                    <td className="py-3 px-4">Sharp carved folds; brittle on thin overhangs</td>
+                    <td className="py-3 px-4 font-medium text-brand-dark">Highest — best for thin anime hair, fingers &amp; weapons</td>
+                  </tr>
+                  <tr className="bg-slate-50">
+                    <td className="py-3 px-4 font-semibold text-brand-dark">Weight &amp; Hand Feel</td>
+                    <td className="py-3 px-4">Solid, ceramic/stone-like heft</td>
+                    <td className="py-3 px-4">Heaviest collector-grade stone density</td>
+                    <td className="py-3 px-4">Lighter, tough, impact-tolerant</td>
+                  </tr>
+                  <tr className="bg-white">
+                    <td className="py-3 px-4 font-semibold text-brand-dark">Outdoor Weathering</td>
+                    <td className="py-3 px-4 font-medium text-emerald-700">Suitable with exterior paint + UV topcoat</td>
+                    <td className="py-3 px-4">Indoor display recommended (or sealed outdoor)</td>
+                    <td className="py-3 px-4">Indoor collectible &amp; retail shelf display</td>
+                  </tr>
+                  <tr className="bg-slate-50">
+                    <td className="py-3 px-4 font-semibold text-brand-dark">Best OEM Applications</td>
+                    <td className="py-3 px-4">Home decor figurines, garden statues, holiday gifts, souvenirs</td>
+                    <td className="py-3 px-4">1/4–1/6 collector statues, museum &amp; architectural replicas</td>
+                    <td className="py-3 px-4">Anime IP figures, designer art toys, blind boxes, keychains</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
           </div>
         </section>
