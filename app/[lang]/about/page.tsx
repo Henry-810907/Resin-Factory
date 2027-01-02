@@ -126,15 +126,28 @@ export default async function AboutPage({ params }: Props) {
             <div>
               <h3 className="text-base font-bold text-brand-dark mb-2">Three In-House Resin Systems</h3>
               <p className="text-sm text-slate-600 leading-relaxed">
-                We pour polyurethane (PU) resin for crisp fine-detail character figures, stone-filled polyresin for
-                economical home decor and outdoor garden statues, and high-density polystone for heavy collector pieces
-                — all vacuum-degassed under one roof in Shenzhen.
+                We pour polyurethane (PU) resin for crisp fine-detail character figures, operate as a dedicated{" "}
+                <Link
+                  href={`/${lang}/products/custom-polyresin-figurines`}
+                  className="font-semibold text-brand-dark underline decoration-brand-orange/70 underline-offset-2 hover:text-brand-orange transition"
+                >
+                  polyresin manufacturer
+                </Link>{" "}
+                for stone-filled home decor and outdoor garden statues, and cast high-density polystone for heavy
+                collector pieces — all vacuum-degassed under one roof in Shenzhen.
               </p>
             </div>
             <div>
               <h3 className="text-base font-bold text-brand-dark mb-2">IP Security &amp; Mold Ownership</h3>
               <p className="text-sm text-slate-600 leading-relaxed">
-                Every OEM project is protected by a bilingual English–Chinese NNN (Non-Use, Non-Disclosure,
+                As a direct{" "}
+                <Link
+                  href={`/${lang}`}
+                  className="font-semibold text-brand-dark underline decoration-brand-orange/70 underline-offset-2 hover:text-brand-orange transition"
+                >
+                  resin figurine manufacturer
+                </Link>
+                , every OEM project is protected by a bilingual English–Chinese NNN (Non-Use, Non-Disclosure,
                 Non-Circumvention) agreement. Custom 3D sculpts and production molds belong 100% to the client and are
                 archived exclusively for your reorders or destroyed upon request.
               </p>

@@ -315,6 +315,30 @@ export default async function ProductDetailPage({ params }: Props) {
                 </li>
               ))}
             </ul>
+            {lang === "en" && page.slug === "custom-resin-statues" && (
+              <p className="mt-5 pt-4 border-t border-slate-100 text-sm text-slate-600 leading-relaxed">
+                Sourcing stone-filled retail decor or garden figures instead of pure PU? Visit our dedicated{" "}
+                <Link
+                  href="/en/products/custom-polyresin-figurines"
+                  className="font-semibold text-brand-dark underline decoration-brand-orange/70 underline-offset-4 hover:text-brand-orange transition"
+                >
+                  polyresin statue manufacturers
+                </Link>{" "}
+                line (MOQ 100, UV outdoor coating available).
+              </p>
+            )}
+            {lang === "en" && page.slug === "home-decor-figurines" && (
+              <p className="mt-5 pt-4 border-t border-slate-100 text-sm text-slate-600 leading-relaxed">
+                For heavy stone-powder retail decor, holiday giftware, and garden ornaments, see our dedicated{" "}
+                <Link
+                  href="/en/products/custom-polyresin-figurines"
+                  className="font-semibold text-brand-dark underline decoration-brand-orange/70 underline-offset-4 hover:text-brand-orange transition"
+                >
+                  custom polyresin figurines
+                </Link>{" "}
+                production line.
+              </p>
+            )}
           </div>
 
           <div className="bg-white rounded-xl border border-slate-200 p-6 md:p-8">

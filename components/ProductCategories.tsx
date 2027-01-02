@@ -57,6 +57,36 @@ export default function ProductCategories({ dict, lang }: Props) {
             </Link>
           ))}
         </div>
+
+        {/* 首页高权重上下文导流带（不破坏 3×3 视觉网格，将首页核心权重直导第 10–12 专线落地页） */}
+        {lang === "en" && (
+          <div className="mt-6 rounded-xl bg-white border border-slate-200 px-5 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-sm text-slate-600">
+            <p className="leading-relaxed">
+              Need specialized lines beyond these nine? Explore our in-house{" "}
+              <Link
+                href="/en/products/custom-polyresin-figurines"
+                className="font-semibold text-brand-dark underline decoration-brand-orange/70 underline-offset-4 hover:text-brand-orange transition"
+              >
+                polyresin figurine manufacturers
+              </Link>
+              ,{" "}
+              <Link
+                href="/en/products/custom-resin-statues"
+                className="font-semibold text-brand-dark underline decoration-brand-orange/70 underline-offset-4 hover:text-brand-orange transition"
+              >
+                resin statue factory China
+              </Link>
+              , and{" "}
+              <Link
+                href="/en/products/custom-resin-dioramas"
+                className="font-semibold text-brand-dark underline decoration-brand-orange/70 underline-offset-4 hover:text-brand-orange transition"
+              >
+                low-MOQ resin dioramas
+              </Link>{" "}
+              (all MOQ 100).
+            </p>
+          </div>
+        )}
       </div>
     </section>
   );

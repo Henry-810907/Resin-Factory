@@ -113,10 +113,17 @@ export default async function PortfolioPage({ params }: Props) {
               From 2D Concept to Bulk Export — How Every Portfolio Piece Is Built
             </h2>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              Every custom figurine, polyresin statue, blind-box toy, and miniature diorama shown above is sculpted,
-              molded, vacuum-cast, and hand-painted inside our own 1,200㎡ Shenzhen factory (MOQ 100 units per design).
-              Client-confidential IP projects are withheld under bilingual NNN agreements and only authorized samples
-              appear in this public gallery.
+              Every custom figurine, polystone statue, blind-box toy, and miniature diorama shown above is sculpted,
+              molded, vacuum-cast, and hand-painted inside our own 1,200㎡ Shenzhen factory (MOQ 100 units per design),
+              backed by dedicated{" "}
+              <Link
+                href={`/${lang}/products/custom-polyresin-figurines`}
+                className="font-semibold text-brand-dark underline decoration-brand-orange/70 underline-offset-2 hover:text-brand-orange transition"
+              >
+                polyresin manufacturers
+              </Link>{" "}
+              and PU casting teams. Client-confidential IP projects are withheld under bilingual NNN agreements and only
+              authorized samples appear in this public gallery.
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4">

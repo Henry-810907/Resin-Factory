@@ -239,7 +239,9 @@ export default async function BlogPostPage({ params }: Props) {
               <p className="text-sm sm:text-base text-slate-600 leading-relaxed mb-5">
                 Looking for a direct{" "}
                 <Link href={`/${lang}`} className="font-semibold text-brand-dark underline decoration-brand-orange/60 underline-offset-4 hover:text-brand-orange">
-                  custom resin figurines manufacturer
+                  {["polyurethane-vs-polystone", "fixing-resin-figurine-expression-case-studies", "why-sample-and-mass-production-look-different", "how-to-prevent-bubbles-in-resin-figurines"].includes(params.slug)
+                    ? "resin figurine manufacturer"
+                    : "custom resin figurines manufacturer"}
                 </Link>{" "}
                 in Shenzhen? Explore our matching OEM product lines (MOQ 100) or review our{" "}
                 <Link href="/en/resources/custom-resin-manufacturers-compared" className="font-semibold text-brand-dark underline decoration-brand-orange/60 underline-offset-4 hover:text-brand-orange">
