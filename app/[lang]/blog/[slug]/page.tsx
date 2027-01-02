@@ -243,7 +243,12 @@ export default async function BlogPostPage({ params }: Props) {
                     ? "resin figurine manufacturer"
                     : "custom resin figurines manufacturer"}
                 </Link>{" "}
-                in Shenzhen? Explore our matching OEM product lines (MOQ 100) or review our{" "}
+                in Shenzhen? We are a direct{" "}
+                <Link href={`/${lang}`} className="font-semibold text-brand-dark underline decoration-brand-orange/60 underline-offset-4 hover:text-brand-orange">
+                  B2B resin figure factory
+                </Link>{" "}
+                running sculpting, moulding, casting and hand painting under one roof. Explore our matching OEM product
+                lines (MOQ 100) or review our{" "}
                 <Link href="/en/resources/custom-resin-manufacturers-compared" className="font-semibold text-brand-dark underline decoration-brand-orange/60 underline-offset-4 hover:text-brand-orange">
                   2027 custom resin manufacturers comparison
                 </Link>

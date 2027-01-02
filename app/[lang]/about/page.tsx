@@ -196,8 +196,15 @@ export default async function AboutPage({ params }: Props) {
               Inside our resin figurine factory
             </h2>
             <p className="text-slate-600 text-center max-w-3xl mx-auto mt-3 mb-6 sm:mb-8 text-sm sm:text-base">
-              Watch 50 seconds inside our Shenzhen workshop — casting and trimming, spray booth color matching, and
-              hand painting on every custom resin figurine (MOQ 100).
+              Watch 50 seconds inside our{" "}
+              <Link
+                href={`/${lang}`}
+                className="font-semibold text-brand-dark underline decoration-brand-orange/70 underline-offset-2 hover:text-brand-orange transition"
+              >
+                resin factory
+              </Link>{" "}
+              in Shenzhen — casting and trimming, spray booth color matching, and hand painting on every custom resin
+              figurine (MOQ 100).
             </p>
             <div className="relative w-full aspect-video rounded-xl overflow-hidden border border-slate-200 shadow-sm">
               <YouTubePlayer
