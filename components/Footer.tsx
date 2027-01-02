@@ -110,11 +110,16 @@ export default function Footer({ dict, navDict, lang }: Props) {
           <p className="text-slate-500 text-xs">
             © {new Date().getFullYear()} Shenzhen Heli Toys Co., Ltd. {dict.rights}
           </p>
-          <a href="https://www.youtube.com/@resinfactorychina" target="_blank" rel="noopener noreferrer" aria-label="Resin Factory on YouTube" className="inline-flex items-center">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="w-5 h-5 text-slate-400 hover:text-brand-orange transition">
-              <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z" />
-            </svg>
-          </a>
+          <div className="flex items-center gap-3">
+            <a href="https://www.linkedin.com/in/resin-factory-founder" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="inline-block">
+              <Image src="/pics/LinedInLogo.png" alt="LinkedIn" width={20} height={20} sizes="35px" className="inline-block" />
+            </a>
+            <a href="https://www.youtube.com/@resinfactorychina" target="_blank" rel="noopener noreferrer" aria-label="Resin Factory on YouTube" className="inline-flex items-center">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="w-5 h-5 text-slate-400 hover:text-brand-orange transition">
+                <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z" />
+              </svg>
+            </a>
+          </div>
         </div>
       </div>
     </footer>
