@@ -104,6 +104,7 @@ export default async function LangLayout({ children, params }: LayoutProps) {
         },
         areaServed: "Worldwide",
         description: dict.meta.defaultDescription,
+        sameAs: ["https://www.youtube.com/@resinfactorychina"],
         knowsAbout: [
           "Custom resin figurine manufacturing",
           "Polyresin figurine manufacturing",
