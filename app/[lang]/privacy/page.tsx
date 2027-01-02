@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { buildHreflangAlternates } from "@/lib/hreflang";
 import { notFound } from "next/navigation";
 import LegalPage from "@/components/LegalPage";
 import { getDictionary } from "@/i18n/get-dictionary";
@@ -16,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${dict.legal.privacy.title} | ${dict.meta.siteName}`,
     description: dict.legal.privacy.intro,
-    alternates: { canonical: `/${params.lang}/privacy` },
+    alternates: buildHreflangAlternates(params.lang as Locale, "/privacy"),
     robots: { index: true, follow: true },
   };
 }

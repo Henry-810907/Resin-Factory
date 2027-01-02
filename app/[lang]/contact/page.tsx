@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { buildHreflangAlternates } from "@/lib/hreflang";
 import ContactForm from "@/components/ContactForm";
 import ContactLink from "@/components/ContactLink";
 import { getDictionary } from "@/i18n/get-dictionary";
@@ -41,7 +42,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title,
     description: desc,
-    alternates: { canonical: `/${lang}/contact` },
+    alternates: buildHreflangAlternates(lang, "/contact"),
     openGraph: {
       type: "website",
       locale: localeMeta[lang].ogLocale,

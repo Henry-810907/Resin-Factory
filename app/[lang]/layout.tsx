@@ -84,6 +84,7 @@ export default async function LangLayout({ children, params }: LayoutProps) {
     "@graph": [
       {
         "@type": ["Organization", "LocalBusiness"],
+        additionalType: "https://schema.org/ManufacturingBusiness",
         "@id": `${SITE_URL}/#organization`,
         name: LEGAL_NAME,
         alternateName: dict.meta.siteName,

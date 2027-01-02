@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { buildHreflangAlternates } from "@/lib/hreflang";
 import Link from "next/link";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { isLocale, type Locale, localeMeta } from "@/i18n/settings";
@@ -25,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title,
     description: desc,
-    alternates: { canonical: `/${lang}/products` },
+    alternates: buildHreflangAlternates(lang, "/products"),
     openGraph: {
       type: "website",
       locale: localeMeta[lang].ogLocale,
