@@ -3,6 +3,7 @@ import { buildHreflangAlternates } from "@/lib/hreflang";
 import Link from "next/link";
 import Image from "next/image";
 import PageHero from "@/components/PageHero";
+import YouTubePlayer from "@/components/YouTubePlayer";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { isLocale, type Locale, localeMeta, locales } from "@/i18n/settings";
 import { notFound } from "next/navigation";
@@ -164,6 +165,49 @@ export default async function AboutPage({ params }: Props) {
           </div>
         </div>
       </section>
+
+      {lang === "en" && (
+        <section className="bg-white py-10 md:py-16 border-t border-slate-200">
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "VideoObject",
+                name: "Inside a Custom Resin Figurine Factory in China | Casting, Spraying & Hand Painting (MOQ 100)",
+                description:
+                  "A 50-second walk-through of our Shenzhen resin figurine factory: casting and trimming, spray booth color matching, and hand painting.",
+                thumbnailUrl: ["https://i.ytimg.com/vi/zP8YFd1b9K8/maxresdefault.jpg"],
+                uploadDate: "2027-01-02",
+                duration: "PT50S",
+                embedUrl: "https://www.youtube.com/embed/zP8YFd1b9K8",
+                contentUrl: "https://youtu.be/zP8YFd1b9K8",
+                publisher: {
+                  "@type": "Organization",
+                  name: "Shenzhen Heli Toys Co., Ltd.",
+                  url: SITE_URL,
+                },
+                inLanguage: "en",
+              }),
+            }}
+          />
+          <div className="max-w-5xl mx-auto px-5 sm:px-6">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-brand-dark text-center tracking-tight">
+              Inside our resin figurine factory
+            </h2>
+            <p className="text-slate-600 text-center max-w-3xl mx-auto mt-3 mb-6 sm:mb-8 text-sm sm:text-base">
+              Watch 50 seconds inside our Shenzhen workshop — casting and trimming, spray booth color matching, and
+              hand painting on every custom resin figurine (MOQ 100).
+            </p>
+            <div className="relative w-full aspect-video rounded-xl overflow-hidden border border-slate-200 shadow-sm">
+              <YouTubePlayer
+                videoId="zP8YFd1b9K8"
+                title="Inside a Custom Resin Figurine Factory in China | Casting, Spraying & Hand Painting (MOQ 100)"
+              />
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="py-10 md:py-14 text-center bg-white">
         <Link href={`/${lang}/contact`} className="inline-block bg-brand-orange hover:bg-brand-orangeDark transition text-white font-semibold text-base px-8 py-3.5 rounded-md shadow-md">{a.ctaButton}</Link>
