@@ -1,13 +1,15 @@
-import { Inter } from "next/font/google";
+import localFont from "next/font/local";
 import { headers } from "next/headers";
 import "./globals.css";
 import { locales, localeMeta, defaultLocale, type Locale } from "@/i18n/settings";
 
-const body = Inter({
-  subsets: ["latin"],
-  weight: ["400", "600", "700"],
+// 自托管 Inter 可变字体（本地 woff2）——不再在构建时联网抓 fonts.googleapis.com，
+// 避免部署服务器网络受限导致 next/font/google 构建失败。
+const body = localFont({
+  src: "./fonts/inter-latin-variable.woff2",
   variable: "--font-body",
   display: "swap",
+  fallback: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "sans-serif"],
 });
 
 /**
